@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Tulasi Srinivas Kollipara: Data Engineer &amp; Backend Engineer</title>
+<meta name="description" content="Data Engineer & Backend Engineer in Hyderabad building Snowflake, Kafka CDC, PySpark, Databricks, Azure Data Factory, Azure Functions and Airflow pipelines, Java backend services, and AI agents.">
+<style>
+  :root{color-scheme:light;--ink:#15181e;--body:#333a45;--muted:#5d6675;--faint:#8a93a3;--line:#e2e6ec;--line-soft:#eef1f5;--blue:#1a56c4;--blue-dark:#14439a;--blue-soft:#eef4ff;--blue-line:#c9dbf8;--bg:#fff;--soft:#f7f8fa;--green:#177245;--green-soft:#eaf6ef;--radius:12px}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+  strong{color:var(--ink);font-weight:700}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);z-index:20}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+  .logo{font-weight:800;color:var(--ink);font-size:18px;letter-spacing:-.3px;white-space:nowrap}.logo:hover{text-decoration:none}.logo span{color:var(--blue)}
+  .links{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+  .links a{color:var(--body);font-size:14.5px;font-weight:500;padding:9px 11px;border-radius:7px;transition:background .15s,color .15s}
+  .links a:hover{background:var(--soft);color:var(--ink);text-decoration:none}.links a.cta{color:var(--blue);font-weight:700}
+  .links a.dl{background:var(--blue);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;margin-left:6px}
+  .links a.dl:hover{background:var(--blue-dark);color:#fff}
+  .hero{display:grid;grid-template-columns:1fr 248px;gap:52px;align-items:center;padding:72px 0 54px}
+  .status{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--green);background:var(--green-soft);border:1px solid #cde8d8;padding:5px 13px;border-radius:999px;margin:0 0 20px}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+  h1{font-size:46px;line-height:1.12;margin:0 0 14px;letter-spacing:-1px;font-weight:800}
+  .role{font-size:21px;color:var(--body);margin:0 0 18px;font-weight:600;letter-spacing:-.2px}.role .sep{color:var(--faint);font-weight:400}
+  .intro{color:var(--muted);margin:0 0 26px;max-width:600px;font-size:16.5px}.intro strong{color:var(--body)}
+  .core{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 30px}
+  .core span{font-size:17px;font-weight:800;padding:10px 20px;border-radius:999px;border:2px solid var(--blue);color:var(--blue);background:var(--blue-soft);line-height:1.3}
+  .core span small{font-weight:600;color:var(--muted);font-size:13px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid var(--blue);transition:background .15s;cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--blue);color:#fff}.btn.primary:hover{background:var(--blue-dark);text-decoration:none}
+  .btn.ghost{color:var(--blue);background:#fff}.btn.ghost:hover{background:var(--blue-soft);text-decoration:none}
+  .btn .arrow{font-weight:800;line-height:1}
+  .profile-card{border:1px solid var(--line);border-radius:16px;padding:26px 24px;background:#fff}
+  .avatar{width:76px;height:76px;border-radius:14px;background:var(--blue-soft);border:1px solid var(--blue-line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .avatar b{font-size:26px;color:var(--blue);letter-spacing:.5px;line-height:1}
+  .cube-stage{--s:58px;--h:29px;display:grid;grid-template-columns:1fr 1fr;gap:26px 8px;padding:26px 14px 30px;margin-bottom:20px;border:1px solid var(--blue-line);border-radius:12px;overflow:hidden;perspective:720px;background-image:radial-gradient(circle,#c9dbf8 1px,transparent 1.3px),linear-gradient(150deg,var(--blue-soft),#fff 72%);background-size:18px 18px,cover}
+  .cube-wrap{width:var(--s);height:var(--s);justify-self:center;position:relative;animation:cubeFloat 3.8s ease-in-out infinite alternate}
+  .cube-wrap:nth-child(2){animation-delay:-.9s}.cube-wrap:nth-child(3){animation-delay:-1.8s}.cube-wrap:nth-child(4){animation-delay:-2.7s}
+  .cube-wrap::after{content:"";position:absolute;left:9px;right:9px;bottom:-17px;height:10px;border-radius:50%;background:rgba(21,24,30,.15);filter:blur(5px);animation:cubeShadow 3.8s ease-in-out infinite alternate}
+  .cube-wrap:nth-child(2)::after{animation-delay:-.9s}.cube-wrap:nth-child(3)::after{animation-delay:-1.8s}.cube-wrap:nth-child(4)::after{animation-delay:-2.7s}
+  .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateX(-16deg) rotateY(-24deg);animation:cubeTurn 5.2s ease-in-out infinite alternate}
+  .cube-wrap:nth-child(2) .cube{animation-delay:-1.3s}.cube-wrap:nth-child(3) .cube{animation-delay:-2.6s}.cube-wrap:nth-child(4) .cube{animation-delay:-3.9s}
+  .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.15;color:var(--c);background:var(--front);border:1.5px solid var(--edge);border-radius:7px;backface-visibility:hidden}
+  .face.front{transform:rotateY(0deg) translateZ(var(--h))}
+  .face.back{transform:rotateY(180deg) translateZ(var(--h))}
+  .face.right{transform:rotateY(90deg) translateZ(var(--h));background:var(--side)}
+  .face.left{transform:rotateY(-90deg) translateZ(var(--h));background:var(--side)}
+  .face.top{transform:rotateX(90deg) translateZ(var(--h));background:var(--top)}
+  .face.bottom{transform:rotateX(-90deg) translateZ(var(--h));background:var(--side)}
+  .c-snow{--c:#0f6fb8;--front:rgba(232,246,255,.97);--side:rgba(178,224,248,.94);--top:rgba(255,255,255,.98);--edge:#7cc3ea}
+  .c-snow .face{font-size:10px}
+  .c-kafka{--c:#23272f;--front:rgba(244,245,247,.98);--side:rgba(199,205,214,.95);--top:#fff;--edge:#9aa3b2}
+  .c-java{--c:#b34a12;--front:rgba(255,241,230,.98);--side:rgba(248,201,166,.95);--top:#fff8f2;--edge:#e89a63}
+  .c-python{--c:#1d5c8f;--front:rgba(255,248,214,.98);--side:rgba(173,211,238,.95);--top:#fffdf0;--edge:#d9b93a}
+  @keyframes cubeFloat{from{transform:translateY(-6px)}to{transform:translateY(7px)}}
+  @keyframes cubeTurn{from{transform:rotateX(-18deg) rotateY(-27deg)}to{transform:rotateX(-11deg) rotateY(27deg)}}
+  @keyframes cubeShadow{from{transform:scaleX(.82);opacity:.55}to{transform:scaleX(1.08);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.cube,.cube-wrap,.cube-wrap::after{animation:none!important}}
+  @media(max-width:760px){.cube-stage{--s:56px;--h:28px;padding:24px 18px 30px;gap:24px 6px}}
+  .profile-card h2{font-size:17px;margin:0 0 2px;letter-spacing:-.2px}
+  .profile-card .pc-role{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}
+  .pc-list{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line-soft);display:grid;gap:10px;font-size:14px;color:var(--body)}
+  .pc-list li{display:flex;justify-content:space-between;gap:10px}.pc-list span{color:var(--faint);flex:none}.pc-list b{font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+  .fact{padding:22px 18px;text-align:center;border-right:1px solid var(--line)}.fact:last-child{border-right:0}
+  .fact b{display:block;font-size:23px;letter-spacing:-.4px;line-height:1.25}.fact b.blue{color:var(--blue);font-size:20px;padding-top:3px}
+  .fact span{color:var(--muted);font-size:13px;line-height:1.45;display:block;margin-top:3px}
+  section{padding:58px 0 6px;scroll-margin-top:80px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-head .no{font-size:14px;font-weight:800;color:var(--blue)}
+  h2.sec{font-size:28px;margin:0;letter-spacing:-.5px;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 28px;max-width:720px}.sub strong{color:var(--body)}
+  .rule{height:1px;background:var(--line);margin-top:58px}
+  p.about{color:var(--body);max-width:780px;margin:0 0 16px;font-size:16.5px}
+  .about-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:44px;align-items:start}
+  .focus{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--soft)}
+  .focus h3{margin:0 0 14px;font-size:15px}
+  .focus ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:14.5px;color:var(--body)}
+  .focus li{padding-left:20px;position:relative;line-height:1.55}
+  .focus li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:2px;background:var(--blue)}
+  .skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .skill-box{border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:border-color .15s}
+  .skill-box:hover{border-color:var(--blue-line)}
+  .skill-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .skill-box h3{margin:0;font-size:16.5px;letter-spacing:-.2px}
+  .level{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+  .level.prod{color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line)}
+  .skill-box p{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.55}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;color:#2b323d;font-weight:500}
+  .tag.key{background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue-dark);font-weight:700}
+  .tag.hero-tag{font-size:16px;font-weight:800;padding:7px 18px;border:2px solid var(--blue);color:var(--blue);background:var(--blue-soft)}
+  .timeline{position:relative;margin-left:7px;padding-left:34px;border-left:2px solid var(--line)}
+  .job{position:relative;padding:0 0 38px}.job:last-child{padding-bottom:6px}
+  .job::before{content:"";position:absolute;left:-43px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+  .job.past::before{border-color:#b9c2cf}
+  .job-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .job h3{margin:0;font-size:19px;letter-spacing:-.3px}
+  .when{color:var(--muted);font-size:13.5px;font-weight:600;white-space:nowrap}
+  .company{color:var(--blue);font-weight:700;margin:3px 0 14px;font-size:15.5px}.company span{color:var(--faint);font-weight:500}
+  .job ul{margin:0;padding-left:19px;color:var(--body);display:grid;gap:7px}.job li{line-height:1.6}.job li::marker{color:var(--blue)}
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+  .card:hover{border-color:var(--blue-line);box-shadow:0 4px 18px rgba(21,24,30,.06)}
+  .card h3{margin:0 0 9px;font-size:17.5px;letter-spacing:-.25px}
+  .card p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .proj-points{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px;font-size:14px;line-height:1.6;color:var(--body)}
+  .proj-points b{color:var(--blue-dark)}
+  .scenario{background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:8px;padding:13px 15px;margin:0 0 16px;font-size:13.5px;line-height:1.6;color:var(--body)}
+  .scenario b.label{display:block;color:var(--blue-dark);font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+  .card .stack{line-height:1.6}.card .stack span{color:var(--muted);font-weight:600}
+  .flow{margin:auto 0 16px;background:var(--soft);border:1px solid var(--line-soft);border-radius:8px;padding:11px 14px;font-size:13px;line-height:1.7;color:var(--body);font-weight:500}
+  .flow b{color:var(--ink);font-weight:700}.flow .arr{color:var(--blue);font-weight:800;padding:0 2px}
+  .stack{font-size:13px;color:var(--blue);font-weight:700}
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .edu{border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+  .edu h3{margin:0 0 5px;font-size:17px;letter-spacing:-.2px}.edu p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+  .edu .yr{font-weight:800;font-size:16px;color:var(--blue);white-space:nowrap}
+  .contact{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:44px 34px;text-align:center;margin:58px 0 0}
+  .contact h2{font-size:28px;margin:0 0 12px;letter-spacing:-.5px;font-weight:800}
+  .contact>p{color:var(--muted);margin:0 auto 26px;max-width:560px}.contact .btns{justify-content:center}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:0 auto 28px;text-align:left}
+  .contact-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .contact-item span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+  .contact-item a,.contact-item b{font-size:15px;font-weight:700;color:var(--ink);word-break:break-word}
+  .contact-item a{color:var(--blue)}
+  #copied{display:none;color:var(--green);font-size:14px;margin-top:14px;font-weight:700}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 38px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--muted);font-weight:600}footer a:hover{color:var(--blue)}
+  .mobile-bar{display:none}
+  @media(max-width:900px){.logo{font-size:16px}.links a{padding:8px 8px;font-size:13.5px}.links a.dl{padding:8px 12px}}
+  @media(max-width:760px){
+    .wrap{padding:0 18px}
+    body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    nav{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 0 8px;min-height:0}
+    .links{justify-content:flex-start}.links a{padding:8px 9px;font-size:13.5px}.links a:first-child{padding-left:0}
+    .links a.dl{display:none}
+    .hero{grid-template-columns:1fr;padding:40px 0 34px;gap:30px}
+    h1{font-size:35px;letter-spacing:-.7px}.role{font-size:18px}.intro{font-size:16px}
+    .core{gap:8px}.core span{font-size:15.5px;padding:9px 16px;flex:1 1 auto;text-align:center}
+    .btns .btn{flex:1 1 100%;min-height:52px;font-size:15.5px}
+    .profile-card{padding:22px;box-shadow:0 4px 18px rgba(21,24,30,.05)}
+    .facts{grid-template-columns:1fr 1fr}.fact{padding:18px 12px}
+    .fact:nth-child(2){border-right:0}.fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--line)}
+    .fact b{font-size:20px}.fact b.blue{font-size:16.5px}
+    section{padding-top:46px;scroll-margin-top:112px}.rule{margin-top:46px}h2.sec{font-size:24px}
+    .about-grid,.skill-grid,.projects,.edu-grid,.contact-grid{grid-template-columns:1fr}.about-grid{gap:24px}
+    .card,.skill-box{padding:20px;box-shadow:0 2px 10px rgba(21,24,30,.04)}
+    .timeline{padding-left:26px}.job::before{left:-35px}
+    .job-head{flex-direction:column;gap:2px}
+    .contact{padding:34px 20px;margin-top:46px}.contact h2{font-size:24px}.contact .btns .btn{flex:1 1 100%}
+    footer{flex-direction:column;gap:6px}
+    .mobile-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mobile-bar a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:9px;font-weight:700;font-size:15px;border:1px solid var(--blue)}
+    .mobile-bar a.primary{background:var(--blue);color:#fff}
+    .mobile-bar a.ghost{background:#fff;color:var(--blue)}
+    .mobile-bar a:hover{text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+  <a class="logo" href="#top">Tulasi Srinivas Kollipara<span>.</span></a>
+  <div class="links">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a class="cta" href="#contact">Contact</a><a class="dl" href="assets/resume.pdf" download="Kollipara_Tulasi_Srinivas_Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+  </div>
+</nav></div></header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <p class="status"><i></i>Open to Data Engineering &amp; Backend roles</p>
+      <h1>Tulasi Srinivas Kollipara</h1>
+      <p class="role">Data Engineer <span class="sep">&amp;</span> Backend Engineer <span class="sep">· Hyderabad, India</span></p>
+      <p class="intro">I design and operate <strong>production data platforms</strong> for US healthcare claims, <strong>real-time ingestion</strong> with <strong>Kafka CDC</strong>, event-driven file pipelines with <strong>Azure Data Factory and Azure Functions</strong>, lakehouse processing on <strong>Databricks</strong>, and governed warehouse modelling in <strong>Snowflake</strong> using <strong>Streams, Snowpipe, Tasks and JavaScript stored procedures</strong>. I write <strong>Java</strong> for backend services, <strong>Python</strong> for data engineering, and build <strong>AI agents</strong> over warehouse data.</p>
+      <div class="core"><span>Java <small>· backend engineering</small></span><span>Python <small>· data engineering</small></span></div>
+      <div class="btns">
+        <a class="btn primary" href="assets/resume.pdf" download="Kollipara_Tulasi_Srinivas_Resume.pdf" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">↓</span> Download Resume</a>
+        <a class="btn ghost" href="#projects">View my work</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <aside class="profile-card" aria-label="Profile summary">
+      <div class="cube-stage" aria-hidden="true">
+        <div class="cube-wrap c-snow"><div class="cube"><span class="face front">Snowflake</span><span class="face back">Snowflake</span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></div></div>
+        <div class="cube-wrap c-kafka"><div class="cube"><span class="face front">Kafka</span><span class="face back">Kafka</span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></div></div>
+        <div class="cube-wrap c-java"><div class="cube"><span class="face front">Java</span><span class="face back">Java</span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></div></div>
+        <div class="cube-wrap c-python"><div class="cube"><span class="face front">Python</span><span class="face back">Python</span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></div></div>
+      </div>
+      <h2>Tulasi Srinivas Kollipara</h2>
+      <p class="pc-role">Data Engineer &amp; Backend Engineer</p>
+      <ul class="pc-list">
+        <li><span>Currently</span><b>Optum, Hyderabad</b></li>
+        <li><span>Core stack</span><b>Snowflake · Kafka · ADF</b></li>
+        <li><span>Languages</span><b>Java · Python · SQL</b></li>
+        <li><span>Domain</span><b>US healthcare claims</b></li>
+        <li><span>Email</span><b><a href="mailto:tulasisrinivas1816@gmail.com">tulasisrinivas1816@gmail.com</a></b></li>
+      </ul>
+    </aside>
+  </div>
+
+  <div class="facts" aria-label="Highlights">
+    <div class="fact"><b>3+ years</b><span>data &amp; backend engineering</span></div>
+    <div class="fact"><b class="blue">Snowflake · Kafka · ADF</b><span>core production stack</span></div>
+    <div class="fact"><b>Sub-minute</b><span>Kafka CDC streaming latency into Snowflake</span></div>
+    <div class="fact"><b>3</b><span>Infosys Lex certifications: Snowflake, MySQL, Java Spring Boot</span></div>
+  </div>
+
+  <section id="about">
+    <div class="sec-head"><span class="no">01</span><h2 class="sec">About me</h2></div>
+    <p class="sub">Data engineering first, backend engineering at the core, transformation-heavy pipelines, not simple source-to-destination copies.</p>
+    <div class="about-grid">
+      <div>
+        <p class="about">I am a <strong>Data Engineer and Backend Engineer</strong> at <strong>Optum</strong>, working in the <strong>US healthcare claims</strong> domain. I build the platforms that extract data from operational systems, then <strong>cleanse, deduplicate, conform and model</strong> it in <strong>Snowflake</strong>, applying <strong>SCD Type 1 &amp; 2 merge logic</strong>, late-arriving-record handling and <strong>data-quality gates</strong> before anything is published for analytics and reporting.</p>
+        <p class="about">My pipelines span <strong>real-time and batch</strong>: <strong>Kafka CDC</strong> streams that apply source changes in Snowflake in <strong>under a minute</strong>, event-driven <strong>Azure Data Factory</strong> pipelines triggered through <strong>Azure Functions</strong>, <strong>Databricks</strong> lakehouse processing with <strong>Delta Lake</strong>, and <strong>Airflow</strong> orchestration connecting extraction, transformation, loading and validation into one governed flow. Inside Snowflake I use <strong>Streams and Tasks</strong> for incremental change processing, <strong>Snowpipe</strong> for continuous file loading, and <strong>JavaScript stored procedures</strong> for dynamic SQL, audit logging and reusable merge logic.</p>
+        <p class="about">Alongside the pipelines, I have worked on <strong>AI agents</strong> with <strong>LangChain and Azure OpenAI</strong>, delivered <strong>Snowflake Cortex AI</strong> pipelines, and automated workflows with <strong>n8n</strong>, following <strong>AIDLC</strong> practices. Before Optum, I worked as a <strong>Product Engineer at Edgeverve</strong> in Bengaluru, building <strong>Java and Spring Boot</strong> backend services. I hold a <strong>B.Tech in Computer Science</strong> from Sathyabama (2023) and completed Optum&rsquo;s <strong>AI Dojo certification</strong> in 2025.</p>
+      </div>
+      <div class="focus">
+        <h3>What I do best</h3>
+        <ul>
+          <li><strong>Real-time ingestion</strong>: Kafka CDC with idempotent MERGE apply, SCD handling and delete propagation into Snowflake</li>
+          <li><strong>Event-driven Azure pipelines</strong>: Azure Functions triggering ADF, Data Flow transformations, quarantine and replay</li>
+          <li><strong>Snowflake-native processing</strong>: Streams, Tasks, Snowpipe and JavaScript stored procedures</li>
+          <li><strong>Lakehouse engineering</strong>: Databricks, PySpark and Delta Lake medallion architecture</li>
+          <li><strong>Orchestration</strong>: config-driven Airflow frameworks connecting every pipeline stage</li>
+          <li><strong>Backend services</strong>: Java, Spring Boot and REST APIs</li>
+          <li><strong>AI on data</strong>: LangChain agents, <strong>chatbots</strong>, <strong>n8n</strong> automation and <strong>Snowflake Cortex AI</strong></li>
+          <li><strong>AIDLC</strong>: the <strong>AI-Driven Development Life Cycle</strong>, with AI-assisted design, build, testing and deployment</li>
+          <li><strong>Full-stack development</strong>: <strong>HTML, CSS</strong> and <strong>Angular</strong> alongside Java backends</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section id="skills">
+    <div class="sec-head"><span class="no">02</span><h2 class="sec">Skills</h2></div>
+    <p class="sub">My core stack, highlighted: <strong>Snowflake, Databricks, Kafka, Spark, PySpark, Azure Data Factory, Azure Functions, Java, Python and Spring Boot</strong>, plus <strong>Docker, Kubernetes, Jenkins, Linux</strong> and <strong>AI skills</strong> including <strong>AIDLC, Cortex AI, chatbots and n8n</strong>, with <strong>HTML, CSS and Angular</strong> for the frontend.</p>
+    <div class="skill-grid">
+      <div class="skill-box">
+        <div class="skill-top"><h3>Languages</h3><span class="level prod">Production</span></div>
+        <p>My two primary languages: <strong>Java for backend services</strong> and <strong>Python for data engineering</strong>, with <strong>SQL</strong> across every layer of the stack.</p>
+        <div class="tags"><span class="tag hero-tag">Java</span><span class="tag hero-tag">Python</span><span class="tag key">SQL</span><span class="tag key">Shell Scripting</span></div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-top"><h3>Data engineering</h3><span class="level prod">Production</span></div>
+        <p><strong>Real-time, batch and lakehouse pipelines</strong> with transformation, deduplication, <strong>SCD merge logic</strong> and data-quality validation, streamed with <strong>Kafka CDC</strong>, processed with <strong>Spark</strong>, and modelled in <strong>Snowflake</strong> and <strong>Delta Lake</strong>.</p>
+        <div class="tags"><span class="tag key">Snowflake</span><span class="tag key">Databricks</span><span class="tag key">Delta Lake</span><span class="tag key">Apache Kafka</span><span class="tag key">Kafka CDC</span><span class="tag key">Apache Spark</span><span class="tag key">PySpark</span><span class="tag key">Azure Data Factory (ADF)</span><span class="tag key">Azure Functions</span><span class="tag key">Microsoft Azure</span><span class="tag key">Apache Airflow</span><span class="tag key">Debezium</span><span class="tag key">Avro</span><span class="tag key">Snowpipe</span><span class="tag key">Streams &amp; Tasks</span><span class="tag key">JavaScript Stored Procedures</span><span class="tag key">RBAC</span><span class="tag key">Data Modelling</span><span class="tag key">SCD Type 1 &amp; 2</span><span class="tag key">ETL / ELT</span><span class="tag key">Data Quality</span><span class="tag">ADF Data Flows</span><span class="tag">Dimensional modelling</span></div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-top"><h3>Backend engineering</h3><span class="level prod">Production</span></div>
+        <p><strong>Java and Spring Boot services</strong> with clean <strong>REST APIs</strong>: the backend foundation my data platform work is built on.</p>
+        <div class="tags"><span class="tag key">Java</span><span class="tag key">Spring Boot</span><span class="tag key">REST APIs</span><span class="tag key">JDBC</span><span class="tag key">Microservices</span><span class="tag">SQL databases</span></div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-top"><h3>Frontend</h3><span class="level prod">Production</span></div>
+        <p>Building clean, responsive web applications with <strong>HTML, CSS and Angular</strong> for full-stack work alongside Java backends.</p>
+        <div class="tags"><span class="tag key">HTML</span><span class="tag key">CSS</span><span class="tag key">Angular</span></div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-top"><h3>AI, AIDLC, chatbots &amp; automation</h3><span class="level prod">Production</span></div>
+        <p><strong>AIDLC, the AI-Driven Development Life Cycle</strong>, with AI-assisted design, build, testing and deployment, plus <strong>AI agents and chatbots</strong> over warehouse data, <strong>Cortex AI</strong> pipelines inside Snowflake, and workflow automation with <strong>n8n</strong>.</p>
+        <div class="tags"><span class="tag key">AIDLC (AI-Driven Development Life Cycle)</span><span class="tag key">Snowflake Cortex AI</span><span class="tag key">AI agents</span><span class="tag key">Chatbots</span><span class="tag key">n8n</span><span class="tag key">LangChain</span><span class="tag key">Azure OpenAI</span></div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-top"><h3>DevOps &amp; delivery</h3><span class="level prod">Production</span></div>
+        <p>Shipping pipeline code safely, <strong>containers, CI/CD and Linux</strong> servers in the release path, with monitoring and alerting on pipeline health.</p>
+        <div class="tags"><span class="tag key">Docker</span><span class="tag key">Kubernetes</span><span class="tag key">Jenkins</span><span class="tag key">Linux</span><span class="tag key">CI/CD</span><span class="tag key">Grafana</span><span class="tag key">Shell Scripting</span></div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-top"><h3>Databases</h3><span class="level prod">Production</span></div>
+        <p>Enterprise source systems I extract from and write to every day, relational and NoSQL alike.</p>
+        <div class="tags"><span class="tag key">Snowflake</span><span class="tag key">MySQL</span><span class="tag key">PostgreSQL</span><span class="tag key">Oracle</span><span class="tag key">DB2</span><span class="tag key">SQL Server</span><span class="tag key">MongoDB</span></div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-top"><h3>Azure, tools &amp; collaboration</h3><span class="level prod">Production</span></div>
+        <p>Cloud services on <strong>Microsoft Azure</strong>: event-driven compute, storage and orchestration, and the tools I use to plan, track and deliver work with the team.</p>
+        <div class="tags"><span class="tag key">Microsoft Azure</span><span class="tag key">Azure Data Factory (ADF)</span><span class="tag key">Azure Functions</span><span class="tag key">Azure Blob Storage</span><span class="tag key">Azure Event Grid</span><span class="tag key">Agile</span><span class="tag key">Jira</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section id="experience">
+    <div class="sec-head"><span class="no">03</span><h2 class="sec">Experience</h2></div>
+    <p class="sub">Three-plus years across data engineering and backend product engineering.</p>
+    <div class="timeline">
+      <article class="job">
+        <div class="job-head"><h3>Data Engineer</h3><span class="when">Mar 2024 to Present</span></div>
+        <p class="company">Optum <span>· Hyderabad · US healthcare claims</span></p>
+        <ul>
+          <li><strong>Own production data platforms</strong> for US healthcare claims, transforming raw extracts into governed, dimensionally modelled <strong>Snowflake</strong> tables with <strong>deduplication, conformance rules, SCD Type 1 &amp; 2 history tracking</strong> and reconciliation checks before publication.</li>
+          <li><strong>Stream real-time changes</strong> with <strong>Kafka CDC</strong> from DB2, Oracle and SQL Server, applying inserts, updates and deletes through <strong>idempotent MERGE</strong> operations so Snowflake reflects source state in <strong>under a minute</strong>.</li>
+          <li><strong>Engineer event-driven Azure pipelines</strong>: <strong>Azure Functions</strong> validate and extract incoming partner files, including <strong>zipped archives</strong>, and trigger <strong>Azure Data Factory</strong> pipelines whose <strong>Data Flows</strong> transform, validate and merge the data into Snowflake with quarantine handling for rejected records.</li>
+          <li><strong>Process lakehouse workloads on Databricks</strong> with <strong>PySpark and Delta Lake</strong>, applying schema enforcement, merge-based upserts and data-quality expectations across Bronze, Silver and Gold layers.</li>
+          <li><strong>Designed a config-driven Airflow framework</strong> connecting extraction, transformation, Snowflake loading and validation into dynamically generated DAGs, onboarding a new table is a configuration change, not new pipeline code.</li>
+          <li><strong>Implement Snowflake-native change processing</strong> with <strong>Streams and Tasks</strong>, continuous loading with <strong>Snowpipe</strong>, and <strong>JavaScript stored procedures</strong> for dynamic SQL generation, audit logging and reusable merge logic.</li>
+          <li><strong>Delivered Snowflake Cortex AI pipelines</strong> and <strong>LangChain / Azure OpenAI agents</strong> over warehouse data, with <strong>Jenkins and Kubernetes</strong> in the delivery path.</li>
+        </ul>
+      </article>
+      <article class="job past">
+        <div class="job-head"><h3>Product Engineer</h3><span class="when">Sep 2023 to Mar 2024</span></div>
+        <p class="company">Edgeverve <span>· Bengaluru</span></p>
+        <ul>
+          <li><strong>Developed backend services</strong> in <strong>Java and Spring Boot</strong>: REST APIs with JDBC access to enterprise SQL databases.</li>
+          <li><strong>Wrote and optimised SQL</strong> across enterprise databases, building the foundation for my move into data engineering.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section id="projects">
+    <div class="sec-head"><span class="no">04</span><h2 class="sec">Projects</h2></div>
+    <p class="sub">Selected production work across data engineering, backend engineering and applied AI. Each project is described by the problem it addressed, the engineering solution delivered, the architecture behind it and the impact it created, with the transformation logic, change handling and quality controls that make the pipelines production-grade.</p>
+    <div class="projects">
+      <article class="card">
+        <h3>Healthcare Claims Data Platform</h3>
+        <p>An end-to-end data platform consolidating <strong>US healthcare claims, member and provider data</strong> into <strong>Snowflake</strong>, giving analytics and reporting teams a single, trusted, history-aware source of modelled claims data.</p>
+        <ul class="proj-points">
+          <li><b>Problem:</b> Claims data was spread across operational systems with inconsistent codes, duplicate submissions and late-arriving adjustments, so every reporting cycle began with manual reconciliation.</li>
+          <li><b>Solution:</b> Built transformation pipelines in <strong>Python</strong> and <strong>PySpark</strong> that cleanse and conform source records, deduplicate on business keys with change-timestamp ordering, apply <strong>SCD Type 2</strong> effective-dating for member and provider history, and run <strong>data-quality gates</strong>: null, referential-integrity and reconciliation checks before publishing modelled tables.</li>
+          <li><b>Architecture:</b> <strong>Airflow</strong> orchestrates extraction and transformation into staging; <strong>Snowflake Streams</strong> capture staged changes and scheduled <strong>Tasks</strong> execute <strong>JavaScript stored procedures</strong> that generate and run the merge logic, write audit records and advance load watermarks atomically.</li>
+          <li><b>Impact:</b> Analytics teams consume consistent, quality-checked, history-aware claims data with full load lineage, instead of reconciling raw extracts from multiple systems.</li>
+        </ul>
+        <div class="flow"><b>Source systems</b><span class="arr">→</span><b>Airflow + PySpark</b> transformation<span class="arr">→</span><b>Streams &amp; Tasks</b> merge<span class="arr">→</span><b>Snowflake</b> modelled tables</div>
+        <span class="stack"><span>Technologies:</span> Snowflake · Streams &amp; Tasks · JavaScript Stored Procedures · Python · PySpark · SQL · Apache Airflow</span>
+      </article>
+      <article class="card">
+        <h3>Real-Time Change Data Capture with Kafka</h3>
+        <p>A streaming ingestion platform capturing row-level changes from operational databases and applying them to <strong>Snowflake</strong> in near real time with <strong>Apache Kafka</strong> and <strong>Debezium</strong>.</p>
+        <ul class="proj-points">
+          <li><b>Problem:</b> Batch-only loading left the warehouse hours behind the source systems, so claim-status reporting never reflected current adjudication state.</li>
+          <li><b>Solution:</b> Implemented <strong>Kafka CDC</strong> streaming where every insert, update and delete is captured as an event and applied through <strong>idempotent MERGE</strong> logic keyed on source primary keys, ordered by change timestamp, so replays, duplicates and out-of-order events converge to the correct final state, with changes landing in <strong>under a minute</strong>.</li>
+          <li><b>Architecture:</b> Debezium reads transaction logs from <strong>DB2, Oracle and SQL Server</strong> and publishes <strong>Avro</strong>-encoded events with schema-registry governance to Kafka topics; consumers land events into Snowflake staging, where <strong>Streams and Tasks</strong> drive the incremental merge into target tables, including soft-delete propagation for removed records.</li>
+          <li><b>Impact:</b> Downstream teams work on near-real-time claims data with exactly-once effect at the table level, rather than waiting for nightly batch windows.</li>
+        </ul>
+        <div class="flow"><b>Source DB</b> (DB2 / Oracle / SQL Server)<span class="arr">→</span><b>Debezium + Kafka CDC</b><span class="arr">→</span><b>Snowflake</b> MERGE apply<span class="arr">→</span>Near-real-time consumption</div>
+        <span class="stack"><span>Technologies:</span> Apache Kafka · Kafka CDC · Debezium · Avro · Snowflake · Streams &amp; Tasks</span>
+      </article>
+      <article class="card">
+        <h3>Real-Time File Ingestion: ADF, Azure &amp; Azure Functions</h3>
+        <p>An event-driven ingestion pipeline on <strong>Microsoft Azure</strong> that processes partner claims files the moment they arrive, validating, extracting, transforming and merging them into <strong>Snowflake</strong> without manual intervention.</p>
+        <div class="scenario">
+          <b class="label">Real-time production scenario</b>
+          A partner drops a zipped claims file at an unpredictable time. The same file is occasionally delivered twice, column order changes between deliveries, and a few records fail validation. The pipeline must load the good records immediately, never double-load a duplicate file, and never fail the whole batch because of a handful of bad rows.
+        </div>
+        <ul class="proj-points">
+          <li><b>How the pipeline handles it:</b> A Blob-triggered <strong>Azure Function</strong> fires on file arrival, checks the file against a <strong>load registry</strong> to reject duplicate deliveries, extracts the archive with custom unzip logic, validates headers against the expected schema contract, and registers the load with a watermark before triggering <strong>Azure Data Factory</strong>.</li>
+          <li><b>Transformation in ADF:</b> Parameterised ADF pipelines use <strong>Data Flows</strong> to map columns by name, absorbing column-order changes, then cleanse, standardise codes, deduplicate within the file and split records into valid and rejected streams; rejected rows are written to a <strong>quarantine</strong> location with rejection reasons for replay after correction.</li>
+          <li><b>Load into Snowflake:</b> Valid records land in staging via <strong>Snowpipe</strong> and are merged into target tables with <strong>SCD Type 1 &amp; 2</strong> logic executed by <strong>JavaScript stored procedures</strong>, making every rerun idempotent; row-count and control-total reconciliation closes the load, and failures raise alerts with the file registry marking the exact stage reached.</li>
+          <li><b>Impact:</b> Files are processed in minutes instead of waiting for scheduled batches, duplicates and schema drift no longer break loads, and bad records are isolated and replayable instead of blocking the pipeline.</li>
+        </ul>
+        <div class="flow"><b>Partner file</b> (zipped)<span class="arr">→</span><b>Azure Function</b> validate &amp; extract<span class="arr">→</span><b>ADF Data Flows</b> transform<span class="arr">→</span><b>Snowpipe + MERGE</b> into Snowflake</div>
+        <span class="stack"><span>Technologies:</span> Azure Data Factory (ADF) · Azure Functions · Azure Blob Storage · ADF Data Flows · Snowpipe · Snowflake</span>
+      </article>
+      <article class="card">
+        <h3>Databricks Lakehouse: Delta Lake Medallion Architecture</h3>
+        <p>A lakehouse processing platform on <strong>Databricks</strong> that refines raw claims data through <strong>Bronze, Silver and Gold Delta Lake</strong> layers into analytics-ready datasets.</p>
+        <ul class="proj-points">
+          <li><b>Problem:</b> High-volume raw extracts needed scalable transformation with schema control and reliable upserts, while analysts needed curated aggregates they could trust without querying raw data.</li>
+          <li><b>Solution:</b> Built <strong>PySpark</strong> pipelines that land raw data in <strong>Bronze</strong> Delta tables, cleanse, conform and deduplicate into <strong>Silver</strong> with <strong>merge-based upserts</strong> on business keys, and publish dimensionally modelled <strong>Gold</strong> aggregates for reporting.</li>
+          <li><b>Architecture:</b> <strong>Delta Lake</strong> provides ACID transactions, schema enforcement and time travel across layers; incremental processing reads only new partitions, <strong>data-quality expectations</strong> quarantine failing records, and compaction and clustering keep query performance stable as volumes grow. Curated Gold outputs are shared downstream for warehouse consumption.</li>
+          <li><b>Impact:</b> Analysts query governed Gold datasets with predictable performance, while engineering retains full replayability and audit history at every layer.</li>
+        </ul>
+        <div class="flow"><b>Raw extracts</b><span class="arr">→</span><b>Bronze</b> Delta<span class="arr">→</span><b>Silver</b> cleansed &amp; merged<span class="arr">→</span><b>Gold</b> analytics aggregates</div>
+        <span class="stack"><span>Technologies:</span> Databricks · Delta Lake · PySpark · Apache Spark · Python · SQL</span>
+      </article>
+      <article class="card">
+        <h3>Config-Driven Airflow Orchestration Framework</h3>
+        <p>A reusable orchestration framework in <strong>Apache Airflow</strong> and <strong>Python</strong> that connects extraction, transformation, warehouse loading and validation for every table from declarative configuration.</p>
+        <ul class="proj-points">
+          <li><b>Problem:</b> Every new warehouse table required hand-written pipeline code with its own scheduling, retry and validation behaviour, slowing onboarding and creating inconsistent load patterns.</li>
+          <li><b>Solution:</b> Designed a <strong>config-driven framework</strong> where source, transformation rules, merge keys, SCD type and quality checks are declared in configuration; shared operators generate the DAG, manage dependencies between pipeline stages and enforce uniform logging, retries and alerting.</li>
+          <li><b>Architecture:</b> Dynamically generated <strong>Airflow</strong> DAGs connect source extraction, <strong>PySpark</strong> transformation, <strong>Snowflake</strong> staging and merge, and post-load reconciliation, with sensor-based dependency checks so downstream tables publish only after upstream quality gates pass.</li>
+          <li><b>Impact:</b> Onboarding a new table is a reviewed configuration change rather than a development task, and every load behaves identically across the warehouse.</li>
+        </ul>
+        <div class="flow"><b>Table configuration</b><span class="arr">→</span><b>Airflow</b> generated DAG<span class="arr">→</span>Transform &amp; <b>Snowflake</b> merge<span class="arr">→</span>Validated publication</div>
+        <span class="stack"><span>Technologies:</span> Apache Airflow · Python · Snowflake · PySpark · SQL</span>
+      </article>
+      <article class="card">
+        <h3>Snowflake Cortex AI Pipelines</h3>
+        <p>AI processing pipelines running inside <strong>Snowflake</strong> with <strong>Cortex AI</strong>, applying model-powered enrichment directly where the warehouse data already lives.</p>
+        <ul class="proj-points">
+          <li><b>Problem:</b> Extracting warehouse data to external AI services added data movement, security review and operational overhead for every use case involving sensitive healthcare data.</li>
+          <li><b>Solution:</b> Delivered <strong>Cortex AI</strong> pipelines that classify, summarise and enrich records within <strong>Snowflake</strong> itself, writing results back as governed, access-controlled warehouse tables.</li>
+          <li><b>Architecture:</b> Scheduled <strong>Python</strong> and SQL pipelines invoke Cortex AI functions over curated tables in controlled batches, validate model outputs against quality thresholds, and publish enriched tables through the same <strong>Streams and Tasks</strong> incremental pattern as the rest of the platform.</li>
+          <li><b>Impact:</b> AI enrichment is delivered without moving sensitive healthcare data outside the warehouse boundary, keeping governance and RBAC intact.</li>
+        </ul>
+        <div class="flow"><b>Snowflake</b> warehouse data<span class="arr">→</span><b>Cortex AI</b> processing<span class="arr">→</span>Enriched tables<span class="arr">→</span>Analytics consumption</div>
+        <span class="stack"><span>Technologies:</span> Snowflake Cortex AI · Snowflake · Python · SQL · Streams &amp; Tasks</span>
+      </article>
+      <article class="card">
+        <h3>AI Agents, Chatbots &amp; n8n Automation</h3>
+        <p><strong>AI agents</strong> and chatbot experiences built with <strong>LangChain</strong> and <strong>Azure OpenAI</strong>, supported by <strong>n8n</strong> workflow automation and delivered following <strong>AIDLC</strong> practices.</p>
+        <ul class="proj-points">
+          <li><b>Problem:</b> Answering routine questions over warehouse data and running repetitive data checks consumed engineering time and slowed down business users.</li>
+          <li><b>Solution:</b> Built <strong>AI agents and chatbots</strong> that answer questions over governed <strong>Snowflake</strong> data and automate recurring validation checks, with <strong>n8n</strong> connecting triggers, notifications and follow-up actions around the agents.</li>
+          <li><b>Architecture:</b> <strong>Python</strong> services orchestrate LangChain agents backed by Azure OpenAI with tool-based, read-only warehouse access under RBAC; n8n workflows handle scheduling and escalation. Development followed <strong>AIDLC, the AI-Driven Development Life Cycle</strong>, across design, build, testing and deployment.</li>
+          <li><b>Impact:</b> Users get faster, governed answers over warehouse data, and repetitive operational checks run automatically instead of manually.</li>
+        </ul>
+        <div class="flow"><b>User question</b><span class="arr">→</span><b>LangChain agent</b> + Azure OpenAI<span class="arr">→</span><b>Snowflake</b> data<span class="arr">→</span>Answer / action via <b>n8n</b></div>
+        <span class="stack"><span>Technologies:</span> LangChain · Azure OpenAI · Python · n8n · AIDLC · Snowflake</span>
+      </article>
+      <article class="card">
+        <h3>Java &amp; Spring Boot Backend Services</h3>
+        <p>Backend product engineering at <strong>Edgeverve</strong>, building <strong>Java</strong> and <strong>Spring Boot</strong> services that exposed enterprise data through clean, reliable <strong>REST APIs</strong>.</p>
+        <ul class="proj-points">
+          <li><b>Problem:</b> Product features needed dependable backend services over enterprise SQL databases, with consistent API behaviour and transactional integrity for client applications.</li>
+          <li><b>Solution:</b> Developed <strong>Spring Boot</strong> microservices in <strong>Java</strong>, implementing REST endpoints, business logic, validation and JDBC-based data access with optimised, parameterised SQL.</li>
+          <li><b>Architecture:</b> Layered service design: REST controllers, service layer and data-access layer, with connection pooling and transaction management over enterprise relational databases.</li>
+          <li><b>Impact:</b> Delivered production backend functionality and built the software-engineering foundation that underpins my data engineering work today.</li>
+        </ul>
+        <div class="flow"><b>Client</b><span class="arr">→</span><b>Java / Spring Boot REST API</b><span class="arr">→</span>JDBC<span class="arr">→</span><b>SQL database</b></div>
+        <span class="stack"><span>Technologies:</span> Java · Spring Boot · REST APIs · JDBC · SQL</span>
+      </article>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section id="education">
+    <div class="sec-head"><span class="no">05</span><h2 class="sec">Education &amp; certifications</h2></div>
+    <p class="sub">My academic background and professional certifications, including Snowflake, MySQL and Java Spring Boot certifications completed on the Infosys Lex portal.</p>
+    <div class="edu-grid">
+      <div class="edu">
+        <div><h3>B.Tech, Computer Science</h3><p>Sathyabama Institute of Science and Technology</p></div>
+        <span class="yr">2023</span>
+      </div>
+      <div class="edu">
+        <div><h3>AI Dojo Certification</h3><p>Optum, AI agents and applied AI engineering</p></div>
+        <span class="yr">2025</span>
+      </div>
+      <div class="edu">
+        <div><h3>Snowflake Certification</h3><p>Infosys Lex portal</p></div>
+        <span class="yr">Lex</span>
+      </div>
+      <div class="edu">
+        <div><h3>MySQL Certification</h3><p>Infosys Lex portal</p></div>
+        <span class="yr">Lex</span>
+      </div>
+      <div class="edu">
+        <div><h3>Java Spring Boot Certification</h3><p>Infosys Lex portal</p></div>
+        <span class="yr">Lex</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <h2>Let&rsquo;s talk</h2>
+    <p>I&rsquo;m open to <strong>Data Engineering</strong> and <strong>Backend Engineering</strong> roles. Recruiters and hiring teams can download my resume directly below, or reach me by email. I usually reply within a day.</p>
+    <div class="contact-grid">
+      <div class="contact-item"><span>Email</span><a href="mailto:tulasisrinivas1816@gmail.com">tulasisrinivas1816@gmail.com</a></div>
+      <div class="contact-item"><span>LinkedIn</span><a href="https://www.linkedin.com/in/srinivas-tulasi-a4900320b" target="_blank" rel="noopener">linkedin.com/in/srinivas-tulasi-a4900320b</a></div>
+      <div class="contact-item"><span>Location</span><b>Hyderabad, India</b></div>
+      <div class="contact-item"><span>Open to</span><b>Data Engineering &amp; Backend roles</b></div>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="assets/resume.pdf" download="Kollipara_Tulasi_Srinivas_Resume.pdf" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true">↓</span> Download Resume</a>
+      <a class="btn ghost" href="mailto:tulasisrinivas1816@gmail.com">Email me</a>
+      <button class="btn ghost" id="copyBtn" type="button">Copy email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/srinivas-tulasi-a4900320b" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div id="copied" role="status">Email copied.</div>
+  </div>
+
+  <footer>
+    <span>&copy; <span id="year"></span> Tulasi Srinivas Kollipara · Hyderabad, India</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</main>
+
+<div class="mobile-bar" aria-label="Quick actions">
+  <a class="primary" href="assets/resume.pdf" download="Kollipara_Tulasi_Srinivas_Resume.pdf" target="_blank" rel="noopener">↓ Download Resume</a>
+  <a class="ghost" href="mailto:tulasisrinivas1816@gmail.com">Email me</a>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var email = 'tulasisrinivas1816@gmail.com';
+    function done(){ var c=document.getElementById('copied'); c.style.display='block'; setTimeout(function(){c.style.display='none';},2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done).catch(function(){});
+    } else {
+      var t=document.createElement('textarea'); t.value=email; document.body.appendChild(t);
+      t.select(); try{document.execCommand('copy'); done();}catch(e){} document.body.removeChild(t);
+    }
+  });
+</script>
+</body>
+</html>

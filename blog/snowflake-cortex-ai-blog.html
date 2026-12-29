@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Snowflake Cortex AI and Snowflake Agents explained simply with SQL examples, a healthcare claims architecture, governance guidance and lessons from real project work.">
+<link rel="icon" href="data:,">
+<title>Snowflake Cortex AI and Agents | Tulasi Srinivas Kollipara</title>
+<style>
+  :root{
+    --ink:#111827;
+    --muted:#5b6472;
+    --faint:#8a93a3;
+    --blue:#1d4ed8;
+    --blue-dark:#1e40af;
+    --blue-soft:#eff6ff;
+    --blue-line:#bfdbfe;
+    --green:#15803d;
+    --green-soft:#f0fdf4;
+    --green-line:#bbf7d0;
+    --line:#e5e7eb;
+    --panel:#ffffff;
+    --soft:#f8fafc;
+    --code-bg:#0f1e3d;
+    --code-ink:#e6edf7;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:#ffffff;
+    color:var(--ink);
+    font-family:Inter, ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font:inherit;cursor:pointer;min-height:36px}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--blue);z-index:60}
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1120px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{font-weight:800;color:var(--ink);font-size:17px;letter-spacing:-.01em}
+  .brand span{color:var(--blue)}
+  .topnav{display:flex;align-items:center;gap:22px;font-size:15px}
+  .topnav a{color:#374151;padding:6px 2px}
+  .topnav a.cta{
+    background:var(--blue);color:#fff;font-weight:700;
+    padding:9px 16px;border-radius:9px;
+  }
+  .topnav a.cta:hover{background:var(--blue-dark);text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .hero{padding:56px 0 8px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--green-soft);border:1px solid var(--green-line);color:var(--green);
+    font-size:13.5px;font-weight:700;padding:6px 14px;border-radius:999px;
+  }
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--green);display:block}
+  h1{
+    font-size:clamp(34px,5vw,54px);line-height:1.12;letter-spacing:-.025em;
+    margin:22px 0 18px;font-weight:850;
+  }
+  h1 .accent{color:var(--blue)}
+  .lede{font-size:19px;color:#374151;margin:0 0 26px;max-width:640px}
+  .lede strong{color:var(--ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);font-size:14.5px;margin-bottom:30px}
+  .meta b{color:var(--ink)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 20px;border-radius:10px;font-weight:700;font-size:15.5px;
+    border:1px solid var(--blue);
+  }
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-dark);text-decoration:none}
+  .btn.ghost{background:#fff;color:var(--blue)}
+  .btn.ghost:hover{background:var(--blue-soft);text-decoration:none}
+  .author-card{
+    border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:#fff;
+  }
+  .monogram{
+    width:64px;height:64px;border-radius:14px;background:var(--blue-soft);
+    border:1px solid var(--blue-line);color:var(--blue);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:850;font-size:21px;margin-bottom:16px;
+  }
+  .author-card h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em}
+  .author-card .role{color:var(--muted);font-size:14.5px;margin:0 0 18px;line-height:1.5}
+  .author-rows{border-top:1px solid var(--line)}
+  .author-rows div{
+    display:flex;justify-content:space-between;gap:14px;
+    padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;
+  }
+  .author-rows span{color:var(--faint)}
+  .author-rows b{text-align:right;font-weight:650}
+  .author-card .portfolio-link{display:block;margin-top:16px;font-weight:700;font-size:14.5px;padding:6px 0}
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);border-radius:var(--radius);
+    margin:44px 0 8px;overflow:hidden;
+  }
+  .stats div{padding:22px 18px;text-align:center;border-right:1px solid var(--line)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-size:20px;letter-spacing:-.01em}
+  .stats b.blue{color:var(--blue)}
+  .stats span{color:var(--muted);font-size:13.5px;line-height:1.45;display:block;margin-top:4px}
+  .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;padding:36px 0 20px}
+  .toc{position:sticky;top:92px;align-self:start}
+  .toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--faint);margin:0 0 12px}
+  .toc a{
+    display:block;color:#374151;font-size:14.5px;line-height:1.45;
+    padding:7px 10px;border-radius:8px;border-left:3px solid transparent;
+  }
+  .toc a:hover{background:var(--soft);text-decoration:none}
+  .toc a.active{color:var(--blue);font-weight:700;border-left-color:var(--blue);background:var(--blue-soft)}
+  article{min-width:0;max-width:780px}
+  section{scroll-margin-top:96px;padding:26px 0 8px}
+  .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .section-head .num{color:var(--blue);font-weight:800;font-size:15px}
+  h2.title{font-size:30px;letter-spacing:-.02em;margin:0;line-height:1.25}
+  h3{font-size:20px;letter-spacing:-.01em;margin:28px 0 8px}
+  p{margin:12px 0;color:#2b3442}
+  p strong, li strong{color:var(--ink)}
+  ul,ol{margin:12px 0;padding-left:22px;color:#2b3442}
+  li{margin:7px 0}
+  .callout{
+    background:var(--blue-soft);border:1px solid var(--blue-line);
+    border-radius:14px;padding:18px 20px;margin:20px 0;
+  }
+  .callout p{margin:0}
+  .callout .label{font-weight:800;color:var(--blue-dark);display:block;margin-bottom:4px}
+  .note{
+    background:var(--green-soft);border:1px solid var(--green-line);
+    border-radius:14px;padding:18px 20px;margin:20px 0;
+  }
+  .note p{margin:0}
+  .note .label{font-weight:800;color:var(--green);display:block;margin-bottom:4px}
+  .table-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:20px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+  th{background:var(--soft);text-align:left;padding:13px 16px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;color:#374151;border-bottom:1px solid var(--line)}
+  td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:#2b3442}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:750;color:var(--ink);white-space:nowrap}
+  .code{border-radius:14px;overflow:hidden;margin:20px 0;background:var(--code-bg)}
+  .code-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.14);
+    color:#bcd0f5;font-size:13.5px;font-weight:700;letter-spacing:.03em;
+  }
+  .copy-btn{
+    background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);
+    border-radius:8px;padding:5px 14px;font-size:13.5px;font-weight:700;min-height:36px;
+  }
+  .copy-btn:hover{background:rgba(255,255,255,.2)}
+  .code pre{
+    margin:0;padding:18px;overflow-x:auto;
+    color:var(--code-ink);font-size:14.5px;line-height:1.65;
+    font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .flow{display:flex;flex-direction:column;gap:0;margin:22px 0}
+  .flow-row{display:flex;align-items:stretch;gap:0}
+  .flow-box{
+    flex:1;border:1px solid var(--blue-line);background:var(--blue-soft);
+    border-radius:14px;padding:16px 18px;text-align:center;
+  }
+  .flow-box b{display:block;font-size:16px;color:var(--blue-dark)}
+  .flow-box span{font-size:13.5px;color:#374151;line-height:1.5;display:block;margin-top:3px}
+  .flow-box.plain{background:#fff;border-color:var(--line)}
+  .flow-box.plain b{color:var(--ink)}
+  .flow-box.green{background:var(--green-soft);border-color:var(--green-line)}
+  .flow-box.green b{color:var(--green)}
+  .flow-arrow{
+    display:flex;align-items:center;justify-content:center;
+    color:var(--blue);font-size:22px;font-weight:800;padding:0 10px;flex:0 0 auto;
+  }
+  .flow-down{text-align:center;color:var(--blue);font-size:22px;font-weight:800;line-height:1;padding:8px 0}
+  .steps{counter-reset:step;list-style:none;padding:0;margin:20px 0}
+  .steps li{
+    counter-increment:step;position:relative;
+    padding:16px 18px 16px 66px;border:1px solid var(--line);
+    border-radius:14px;margin:12px 0;background:#fff;
+  }
+  .steps li::before{
+    content:counter(step);position:absolute;left:18px;top:16px;
+    width:34px;height:34px;border-radius:50%;
+    background:var(--blue);color:#fff;font-weight:800;font-size:15px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps b{display:block;color:var(--ink)}
+  .question{
+    border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:20px 0;background:var(--soft);
+  }
+  .question .label{font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
+  .question p{font-size:19px;font-weight:650;color:var(--ink);margin:6px 0 0;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+  .chip{
+    border:1.5px solid var(--blue);color:var(--blue);font-weight:700;font-size:14px;
+    padding:6px 15px;border-radius:999px;background:#fff;
+    font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .lesson-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+  .lesson{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+  .lesson .n{color:var(--blue);font-weight:850;font-size:14px}
+  .lesson h3{margin:6px 0 6px;font-size:17.5px}
+  .lesson p{margin:0;font-size:15.5px;color:var(--muted)}
+  .copy-btn.light{background:var(--blue);border-color:var(--blue)}
+  .copy-btn.light:hover{background:var(--blue-dark)}
+  .diagram{margin:28px 0}
+  .diagram img{
+    display:block;width:100%;height:auto;
+    border:1px solid var(--line);border-radius:var(--radius);background:#fff;
+  }
+  .diagram figcaption{
+    color:var(--muted);font-size:14.5px;line-height:1.55;
+    margin-top:12px;text-align:center;
+  }
+  .diagram figcaption b{color:var(--ink)}
+  .hero-diagram{margin:40px 0 0}
+  .small{font-size:14px;color:var(--muted)}
+  .sources{border-top:1px solid var(--line);margin-top:34px;padding-top:20px}
+  .sources h3{margin-top:0;font-size:16px}
+  .sources li{font-size:14.5px}
+  .author-footer{
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin:36px 0 10px;
+    display:flex;gap:22px;align-items:flex-start;background:var(--soft);
+  }
+  .author-footer .monogram{margin:0;flex:0 0 auto;background:#fff}
+  .author-footer h3{margin:0 0 4px}
+  .author-footer p{margin:4px 0;font-size:15.5px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 40px}
+  .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14.5px}
+  .footer-inner a{padding:6px 0;display:inline-block}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .author-card{max-width:420px}
+    .layout{grid-template-columns:1fr;gap:8px}
+    .toc{position:static;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:18px}
+    .toc a{display:inline-block;border-left:0;margin:2px 2px}
+    .toc a.active{border-left:0}
+    .stats{grid-template-columns:1fr 1fr}
+    .stats div{border-bottom:1px solid var(--line)}
+    .stats div:nth-child(2){border-right:0}
+    .stats div:nth-child(3),.stats div:nth-child(4){border-bottom:0}
+    .lesson-grid{grid-template-columns:1fr}
+    .topnav a:not(.cta){display:none}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .topbar-inner{padding:12px 18px}
+    .hero{padding-top:36px}
+    .flow-row{flex-direction:column}
+    .flow-arrow{transform:rotate(90deg);padding:6px 0}
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tr{border-bottom:1px solid var(--line);padding:8px 0}
+    tr:last-child{border-bottom:0}
+    td{border-bottom:0;padding:7px 16px}
+    td:first-child{font-size:16.5px;padding-top:12px}
+    td::before{
+      content:attr(data-label);display:block;
+      font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+    }
+    td:first-child::before{display:none}
+    .author-footer{flex-direction:column}
+    .steps li{padding-left:60px}
+    .code pre{font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden}
+    .brand{font-size:15.5px;line-height:1.3}
+    .topnav a.cta{white-space:nowrap;padding:9px 13px;font-size:14.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+  @media print{
+    .topbar,.toc,.hero-actions,.copy-btn,.progress{display:none}
+    .layout{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progressBar"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://srinivastulasi.github.io/">Tulasi Srinivas Kollipara<span>.</span></a>
+    <nav class="topnav" aria-label="Page">
+      <a href="#building-blocks">Building blocks</a>
+      <a href="#claims-example">Claims example</a>
+      <a href="#governance">Governance</a>
+      <a class="cta" href="https://srinivastulasi.github.io/">View portfolio</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><i></i>Snowflake Cortex AI and Agents</span>
+        <h1>AI inside Snowflake, <span class="accent">explained simply</span></h1>
+        <p class="lede">Most teams already trust Snowflake with their governed data. <strong>Snowflake Cortex AI</strong> lets that same data answer questions, summarise documents and power agents, without first copying everything into a separate AI platform.</p>
+        <div class="meta">
+          <span>By <b>Tulasi Srinivas Kollipara</b></span>
+          <span>Dec 29, 2026</span>
+          <span>8 min read</span>
+          <span>Snowflake, Cortex AI, Agents</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#what-is-cortex">Start reading</a>
+        </div>
+      </div>
+      <aside class="author-card" aria-label="About the author">
+        <div class="monogram">TSK</div>
+        <h2>Tulasi Srinivas Kollipara</h2>
+        <p class="role">Data Engineer &amp; Backend Engineer, Hyderabad, India</p>
+        <div class="author-rows">
+          <div><span>Currently</span><b>Optum, Hyderabad</b></div>
+          <div><span>Core stack</span><b>Snowflake, Kafka, ADF</b></div>
+          <div><span>Languages</span><b>Java, Python, SQL</b></div>
+          <div><span>Domain</span><b>US healthcare claims</b></div>
+        </div>
+        <a class="portfolio-link" href="https://srinivastulasi.github.io/">srinivastulasi.github.io</a>
+      </aside>
+    </div>
+
+    <figure class="diagram hero-diagram">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDY2MCIgZm9udC1mYW1pbHk9IkludGVyLCB1aS1zYW5zLXN5c3RlbSwgc3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBTZWdvZSBVSSwgUm9ib3RvLCBIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIj48ZGVmcz48bWFya2VyIGlkPSJhcnIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjMWQ0ZWQ4Ii8+PC9tYXJrZXI+PC9kZWZzPgo8ZGVmcz48cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48Y2lyY2xlIGN4PSIyIiBjeT0iMiIgcj0iMiIgZmlsbD0iI2UyZThmMCIvPjwvcGF0dGVybj48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY2MCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjY2MCIgZmlsbD0idXJsKCNkb3RzKSIvPgo8cmVjdCB4PSI0MCIgeT0iNzAiIHdpZHRoPSIzMDAiIGhlaWdodD0iNDIwIiByeD0iMTgiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjE5MCIgeT0iMTIyIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTExODI3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Hb3Zlcm5lZCBkYXRhPC90ZXh0Pgo8dGV4dCB4PSIxOTAiIHk9IjE1NiIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzQ3NTU2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YWxyZWFkeSBpbiBTbm93Zmxha2U8L3RleHQ+CjxyZWN0IHg9IjcwIiB5PSIxODUiIHdpZHRoPSIyNDAiIGhlaWdodD0iODIiIHJ4PSIxOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTkwLjAiIHk9IjIzNi4wIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTExODI3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DbGFpbXMgdGFibGVzPC90ZXh0Pgo8cmVjdCB4PSI3MCIgeT0iMjg3IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjgyIiByeD0iMTgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjE5MC4wIiB5PSIzMzguMCIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzExMTgyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UG9saWN5IGRvY3VtZW50czwvdGV4dD4KPHJlY3QgeD0iNzAiIHk9IjM4OSIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI4MiIgcng9IjE4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjYmQ1ZTEiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIxOTAuMCIgeT0iNDQwLjAiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMTE4MjciIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNlbWFudGljIHZpZXc8L3RleHQ+CjxyZWN0IHg9IjQyMCIgeT0iNzAiIHdpZHRoPSIzNDAiIGhlaWdodD0iNDIwIiByeD0iMTgiIGZpbGw9IiNlZmY2ZmYiIHN0cm9rZT0iIzkzYzVmZCIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjU5MCIgeT0iMTIyIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWU0MGFmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Tbm93Zmxha2UgQ29ydGV4IEFJPC90ZXh0Pgo8dGV4dCB4PSI1OTAiIHk9IjE1NiIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzQ3NTU2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bWFuYWdlZCBBSSBzZXJ2aWNlczwvdGV4dD4KPHJlY3QgeD0iNDUwIiB5PSIxODUiIHdpZHRoPSIyODAiIGhlaWdodD0iODIiIHJ4PSIxOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNTkwLjAiIHk9IjIyMS4wIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWU0MGFmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BSSBGdW5jdGlvbnM8L3RleHQ+Cjx0ZXh0IHg9IjU5MC4wIiB5PSIyNTkuMCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzQ3NTU2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+dGhpbmsgb3ZlciByb3dzPC90ZXh0Pgo8cmVjdCB4PSI0NTAiIHk9IjI4NyIgd2lkdGg9IjI4MCIgaGVpZ2h0PSI4MiIgcng9IjE4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiM5M2M1ZmQiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI1OTAuMCIgeT0iMzIzLjAiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTQwYWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNvcnRleCBBbmFseXN0PC90ZXh0Pgo8dGV4dCB4PSI1OTAuMCIgeT0iMzYxLjAiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM0NzU1NjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmFuc3dlcnMgb3ZlciB0YWJsZXM8L3RleHQ+CjxyZWN0IHg9IjQ1MCIgeT0iMzg5IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjgyIiByeD0iMTgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzkzYzVmZCIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjU5MC4wIiB5PSI0MjUuMCIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlNDBhZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q29ydGV4IFNlYXJjaDwvdGV4dD4KPHRleHQgeD0iNTkwLjAiIHk9IjQ2My4wIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5maW5kcyBkb2N1bWVudCBtZWFuaW5nPC90ZXh0Pgo8cmVjdCB4PSI4NDAiIHk9IjExMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSIxNTAiIHJ4PSIxOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMWQ0ZWQ4IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTAwMC4wIiB5PSIxNjUuMCIgZm9udC1zaXplPSIyOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlNDBhZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U25vd2ZsYWtlIEFnZW50PC90ZXh0Pgo8dGV4dCB4PSIxMDAwLjAiIHk9IjIwMy4wIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5wbGFucyB0aGUgd29yayw8L3RleHQ+Cjx0ZXh0IHg9IjEwMDAuMCIgeT0iMjMzLjAiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM0NzU1NjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmNhbGxzIHRoZSByaWdodCB0b29sPC90ZXh0Pgo8cmVjdCB4PSI4NDAiIHk9IjMzMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSIxNTAiIHJ4PSIxOCIgZmlsbD0iI2YwZmRmNCIgc3Ryb2tlPSIjODZlZmFjIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTAwMC4wIiB5PSIzODUuMCIgZm9udC1zaXplPSIyOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE1ODAzZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QW5zd2VyIHdpdGggZXZpZGVuY2U8L3RleHQ+Cjx0ZXh0IHg9IjEwMDAuMCIgeT0iNDIzLjAiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM0NzU1NjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPm51bWJlcnMgKyBwb2xpY3kgcHJvb2Y8L3RleHQ+Cjx0ZXh0IHg9IjEwMDAuMCIgeT0iNDUzLjAiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM0NzU1NjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmZvciBhcHBzIGFuZCB1c2VyczwvdGV4dD4KPGxpbmUgeDE9IjM0OCIgeTE9IjI4MCIgeDI9IjQxMiIgeTI9IjI4MCIgc3Ryb2tlPSIjMWQ0ZWQ4IiBzdHJva2Utd2lkdGg9IjQiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPgo8bGluZSB4MT0iNzY4IiB5MT0iMjE1IiB4Mj0iODMyIiB5Mj0iMTg1IiBzdHJva2U9IiMxZDRlZDgiIHN0cm9rZS13aWR0aD0iNCIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+CjxsaW5lIHgxPSI3NjgiIHkxPSIzNDUiIHgyPSI4MzIiIHkyPSIzNzUiIHN0cm9rZT0iIzFkNGVkOCIgc3Ryb2tlLXdpZHRoPSI0IiBtYXJrZXItZW5kPSJ1cmwoI2FycikiLz4KPGxpbmUgeDE9IjEwMDAiIHkxPSIyNjgiIHgyPSIxMDAwIiB5Mj0iMzIyIiBzdHJva2U9IiMxZDRlZDgiIHN0cm9rZS13aWR0aD0iNCIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+CjxyZWN0IHg9IjQwIiB5PSI1MzAiIHdpZHRoPSIxMTIwIiBoZWlnaHQ9Ijg0IiByeD0iMTgiIGZpbGw9IiMwZjFlM2QiIHN0cm9rZT0iIzBmMWUzZCIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjYwMCIgeT0iNTY1IiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Hb3Zlcm5hbmNlIHN0YXlzIGluIFNub3dmbGFrZTwvdGV4dD4KPHRleHQgeD0iNjAwIiB5PSI1OTgiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiNiY2QwZjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlJCQUMgIMK3ICBtYXNraW5nIHBvbGljaWVzICDCtyAgcm93IGFjY2VzcyAgwrcgIGF1ZGl0IGhpc3Rvcnk8L3RleHQ+Cjwvc3ZnPgo=" width="1200" height="660" alt="Cortex AI architecture diagram: governed claims tables, policy documents and a semantic view feed Snowflake Cortex AI Functions, Cortex Analyst and Cortex Search, which a Snowflake Agent uses to produce an answer with evidence, all under RBAC, masking, row access and audit governance.">
+      <figcaption><b>Cortex AI architecture.</b> Governed data stays in Snowflake. Functions, Analyst and Search do the AI work, the Agent combines them, and RBAC governance applies throughout.</figcaption>
+    </figure>
+
+    <div class="stats">
+      <div><b>4</b><span>building blocks covered in this blog</span></div>
+      <div><b class="blue">SQL first</b><span>call a model from a normal query</span></div>
+      <div><b>1</b><span>healthcare claims example, step by step</span></div>
+      <div><b>RBAC</b><span>governance stays with your roles</span></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <a href="#what-is-cortex">What is Cortex AI?</a>
+      <a href="#building-blocks">Four building blocks</a>
+      <a href="#cortex-functions">Cortex AI Functions</a>
+      <a href="#cortex-analyst">Cortex Analyst</a>
+      <a href="#cortex-search">Cortex Search</a>
+      <a href="#snowflake-agents">Snowflake Agents</a>
+      <a href="#claims-example">Healthcare claims example</a>
+      <a href="#governance">Governance and RBAC</a>
+      <a href="#lessons">Lessons from real work</a>
+      <a href="#final-thought">Final thought</a>
+    </nav>
+
+    <article>
+      <section id="what-is-cortex">
+        <div class="section-head"><span class="num">01</span><h2 class="title">What is Cortex AI?</h2></div>
+        <p>Snowflake Cortex AI is a family of managed AI services that run inside your Snowflake account. A SQL query, a Python script or an application can use a large language model on data that already lives in Snowflake, under the same roles and policies that protect that data every day.</p>
+        <p>That last point is the real value. In many AI projects, the hard part is not the model. The hard part is moving data safely, keeping access rules correct, and proving who saw what. Cortex AI keeps the work close to the governed tables, so data engineering controls stay in one place.</p>
+        <div class="callout">
+          <span class="label">Simple way to remember it</span>
+          <p>Functions think over rows. Analyst answers questions over tables. Search finds meaning inside documents. Agents plan the work and call the right tool for each part.</p>
+        </div>
+      </section>
+
+      <section id="building-blocks">
+        <div class="section-head"><span class="num">02</span><h2 class="title">Four building blocks</h2></div>
+        <p>Each block solves a different problem. Picking the right one first saves cost, time and confusion later.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Building block</th><th>Best for</th><th>Input</th><th>Output</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cortex AI Functions</td>
+                <td data-label="Best for">One clear task over many rows</td>
+                <td data-label="Input">Text in table columns</td>
+                <td data-label="Output">A new column value</td>
+                <td data-label="Example">Summarise every denial note</td>
+              </tr>
+              <tr>
+                <td>Cortex Analyst</td>
+                <td data-label="Best for">Business questions over structured data</td>
+                <td data-label="Input">A question in plain language</td>
+                <td data-label="Output">Generated SQL and a result</td>
+                <td data-label="Example">Denied claims by specialty</td>
+              </tr>
+              <tr>
+                <td>Cortex Search</td>
+                <td data-label="Best for">Finding meaning inside documents</td>
+                <td data-label="Input">A search question</td>
+                <td data-label="Output">The most relevant passages</td>
+                <td data-label="Example">Find the policy rule for a denial</td>
+              </tr>
+              <tr>
+                <td>Snowflake Agents</td>
+                <td data-label="Best for">Questions that need more than one tool</td>
+                <td data-label="Input">A goal in plain language</td>
+                <td data-label="Output">A combined answer with evidence</td>
+                <td data-label="Example">Explain a denial trend with policy proof</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="cortex-functions">
+        <div class="section-head"><span class="num">03</span><h2 class="title">Cortex AI Functions and COMPLETE</h2></div>
+        <p>Cortex AI Functions bring model power into SQL. The most flexible one is <strong>AI_COMPLETE</strong>. You give it a model and a prompt, and it returns generated text for each row your query selects. Older code may show the same idea as <strong>SNOWFLAKE.CORTEX.COMPLETE</strong>. New work should follow the current AI function naming in the Snowflake documentation.</p>
+        <p>Before you run the examples, set the model name variable to a model that is enabled in your account and region. Keep prompts short, clear and tied to one job.</p>
+
+        <div class="code">
+          <div class="code-head"><span>SQL. Summarise a denial note</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>SELECT
+    claim_id,
+    AI_COMPLETE(
+        $MODEL_NAME,
+        'Summarise the denial reason in one short sentence. '
+        || 'Use only the note text. Note: ' || denial_note
+    ) AS denial_summary
+FROM claims_notes
+WHERE denial_note IS NOT NULL
+LIMIT 20;</code></pre>
+        </div>
+
+        <div class="code">
+          <div class="code-head"><span>SQL. The older COMPLETE style</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>SELECT
+    claim_id,
+    SNOWFLAKE.CORTEX.COMPLETE(
+        $MODEL_NAME,
+        'Explain this claim status in simple words: ' || claim_status
+    ) AS simple_status
+FROM claims_fact
+LIMIT 20;</code></pre>
+        </div>
+
+        <p>COMPLETE is powerful, but a purpose built function is often better. It gives a cleaner output shape and a clearer cost profile for one known task.</p>
+        <div class="chips" aria-label="Common Cortex AI functions">
+          <span class="chip">AI_COMPLETE</span>
+          <span class="chip">AI_CLASSIFY</span>
+          <span class="chip">AI_EXTRACT</span>
+          <span class="chip">AI_SUMMARIZE</span>
+          <span class="chip">AI_TRANSLATE</span>
+          <span class="chip">AI_SENTIMENT</span>
+          <span class="chip">AI_EMBED</span>
+          <span class="chip">AI_FILTER</span>
+        </div>
+
+        <div class="code">
+          <div class="code-head"><span>SQL. Classify and extract in one query</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>SELECT
+    claim_id,
+    AI_CLASSIFY(
+        denial_note,
+        ['missing document', 'coding issue',
+         'eligibility issue', 'duplicate claim']
+    ) AS denial_category,
+    AI_EXTRACT(
+        denial_note,
+        ['denial_code', 'next_action']
+    ) AS denial_fields
+FROM claims_notes
+WHERE claim_status = 'Denied'
+LIMIT 50;</code></pre>
+        </div>
+
+        <div class="note">
+          <span class="label">Cost habit that matters</span>
+          <p>Filter rows first, select only the columns the prompt needs, and test on a small sample before you run a model over a full table. Model calls are usage based, so query design is cost design.</p>
+        </div>
+      </section>
+
+      <section id="cortex-analyst">
+        <div class="section-head"><span class="num">04</span><h2 class="title">Cortex Analyst</h2></div>
+        <p>Cortex Analyst turns a business question into SQL over structured data. The secret is the <strong>semantic view</strong>. It defines business concepts once, such as denied claim, paid amount, provider specialty and member state, with clear descriptions, metrics and relationships.</p>
+        <p>Good semantic definitions give good answers. If two teams define a denied claim in two ways, no model can fix that. Data engineers still own meaning, quality and naming. The model only uses what we teach it.</p>
+
+        <div class="question">
+          <span class="label">User asks</span>
+          <p>Which denial reasons are highest for cardiology claims in Texas?</p>
+        </div>
+
+        <div class="flow" aria-label="Cortex Analyst flow">
+          <div class="flow-row">
+            <div class="flow-box plain"><b>Plain language question</b><span>A business user asks in normal words</span></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-box"><b>Semantic view</b><span>Metrics, dimensions and relationships</span></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-box"><b>Generated SQL</b><span>Checked against the caller role</span></div>
+          </div>
+          <div class="flow-down" aria-hidden="true">↓</div>
+          <div class="flow-row">
+            <div class="flow-box plain"><b>Governed tables</b><span>Claims fact and dimension tables</span></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-box green"><b>Answer with numbers</b><span>Ready for a chart, table or next question</span></div>
+          </div>
+        </div>
+
+        <div class="code">
+          <div class="code-head"><span>SQL. The kind of query Analyst can generate</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>SELECT
+    denial_reason,
+    COUNT(*) AS denied_claims,
+    SUM(billed_amount) AS billed_amount
+FROM claims_fact
+WHERE claim_status = 'Denied'
+  AND provider_specialty = 'Cardiology'
+  AND member_state = 'TX'
+GROUP BY denial_reason
+ORDER BY denied_claims DESC
+LIMIT 5;</code></pre>
+        </div>
+      </section>
+
+      <section id="cortex-search">
+        <div class="section-head"><span class="num">05</span><h2 class="title">Cortex Search</h2></div>
+        <p>Tables answer counting questions. Documents answer meaning questions. Cortex Search indexes text from your tables and retrieves the passages that best match a question, using both keyword matching and vector meaning.</p>
+        <p>In a claims platform, the documents could be payer policy rules, provider manuals, denial playbooks and internal process notes. Chunk the text into focused passages, keep useful attributes for filtering, and store the source name with every chunk so answers can cite evidence.</p>
+
+        <div class="code">
+          <div class="code-head"><span>SQL. Create a policy search service</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>CREATE OR REPLACE CORTEX SEARCH SERVICE claims_db.ai.policy_search
+    ON chunk_text
+    ATTRIBUTES policy_name, policy_version, state_code
+    WAREHOUSE = ai_wh
+    TARGET_LAG = '1 hour'
+AS (
+    SELECT
+        chunk_text,
+        policy_name,
+        policy_version,
+        state_code
+    FROM claims_db.ai.policy_chunks
+    WHERE is_published = TRUE
+);</code></pre>
+        </div>
+
+        <p>Search alone does not write the final answer. It finds evidence. A model or an agent then explains that evidence in clear words, with the source close by for a human to verify.</p>
+      </section>
+
+      <section id="snowflake-agents">
+        <div class="section-head"><span class="num">06</span><h2 class="title">Snowflake Agents</h2></div>
+        <p>A Snowflake Agent is a managed agent that plans a task, chooses tools, checks results and answers when it has enough evidence. The agent object bundles the model, instructions and tool setup, so an application does not need to wire every step by hand.</p>
+        <p>Think of the agent as a careful analyst with a toolbox. Cortex Analyst is the calculator over tables. Cortex Search is the policy library. Custom tools can call stored procedures or functions for approved actions. Instructions tell the agent when to use each tool and when to refuse or ask for help.</p>
+
+        <figure class="diagram">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDcwMCIgZm9udC1mYW1pbHk9IkludGVyLCB1aS1zYW5zLXN5c3RlbSwgc3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBTZWdvZSBVSSwgUm9ib3RvLCBIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIj48ZGVmcz48bWFya2VyIGlkPSJhcnIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjMWQ0ZWQ4Ii8+PC9tYXJrZXI+PC9kZWZzPgo8ZGVmcz48cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48Y2lyY2xlIGN4PSIyIiBjeT0iMiIgcj0iMiIgZmlsbD0iI2UyZThmMCIvPjwvcGF0dGVybj48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjcwMCIgZmlsbD0idXJsKCNkb3RzKSIvPgo8cmVjdCB4PSIzOTAiIHk9IjM2IiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjEwNCIgcng9IjE4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjYmQ1ZTEiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI2MDAuMCIgeT0iODMuMCIgZm9udC1zaXplPSIyOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzExMTgyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VXNlciBxdWVzdGlvbjwvdGV4dD4KPHRleHQgeD0iNjAwLjAiIHk9IjEyMS4wIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5hc2tlZCBpbiBwbGFpbiBsYW5ndWFnZTwvdGV4dD4KPGxpbmUgeDE9IjYwMCIgeTE9IjE0OCIgeDI9IjYwMCIgeTI9IjE5NiIgc3Ryb2tlPSIjMWQ0ZWQ4IiBzdHJva2Utd2lkdGg9IjQiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPgo8cmVjdCB4PSIzOTAiIHk9IjIwNCIgd2lkdGg9IjQyMCIgaGVpZ2h0PSIxMDQiIHJ4PSIxOCIgZmlsbD0iI2VmZjZmZiIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNjAwLjAiIHk9IjI1MS4wIiBmb250LXNpemU9IjI5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWU0MGFmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BZ2VudCBwbGFuczwvdGV4dD4KPHRleHQgeD0iNjAwLjAiIHk9IjI4OS4wIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5zcGxpdHMgdGhlIGdvYWwgaW50byB0YXNrczwvdGV4dD4KPHBhdGggZD0iTTUyMCwzMDggTDUyMCwzNDQgTDMwMCwzNDQgTDMwMCwzODQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFkNGVkOCIgc3Ryb2tlLXdpZHRoPSI0IiBtYXJrZXItZW5kPSJ1cmwoI2FycikiLz4KPHBhdGggZD0iTTY4MCwzMDggTDY4MCwzNDQgTDkwMCwzNDQgTDkwMCwzODQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFkNGVkOCIgc3Ryb2tlLXdpZHRoPSI0IiBtYXJrZXItZW5kPSJ1cmwoI2FycikiLz4KPHJlY3QgeD0iOTAiIHk9IjM5MiIgd2lkdGg9IjQyMCIgaGVpZ2h0PSIxNTAiIHJ4PSIxOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMzAwLjAiIHk9IjQ0Ny4wIiBmb250LXNpemU9IjI5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWU0MGFmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Db3J0ZXggQW5hbHlzdDwvdGV4dD4KPHRleHQgeD0iMzAwLjAiIHk9IjQ4NS4wIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5zZW1hbnRpYyB2aWV3IOKGkiBTUUw8L3RleHQ+Cjx0ZXh0IHg9IjMwMC4wIiB5PSI1MTUuMCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzQ3NTU2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+b3ZlciBnb3Zlcm5lZCB0YWJsZXM8L3RleHQ+CjxyZWN0IHg9IjY5MCIgeT0iMzkyIiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjE1MCIgcng9IjE4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiM5M2M1ZmQiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI5MDAuMCIgeT0iNDQ3LjAiIGZvbnQtc2l6ZT0iMjkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTQwYWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNvcnRleCBTZWFyY2g8L3RleHQ+Cjx0ZXh0IHg9IjkwMC4wIiB5PSI0ODUuMCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzQ3NTU2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+cG9saWN5IGNodW5rcyDihpI8L3RleHQ+Cjx0ZXh0IHg9IjkwMC4wIiB5PSI1MTUuMCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzQ3NTU2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+cmVsZXZhbnQgcGFzc2FnZXM8L3RleHQ+Cjx0ZXh0IHg9IjMwMCIgeT0iNTc4IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWQ0ZWQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5udW1iZXJzPC90ZXh0Pgo8dGV4dCB4PSI5MDAiIHk9IjU3OCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFkNGVkOCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZXZpZGVuY2U8L3RleHQ+CjxwYXRoIGQ9Ik0zMDAsNTk2IEwzMDAsNjExIEwzODIsNjExIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZDRlZDgiIHN0cm9rZS13aWR0aD0iNCIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+CjxwYXRoIGQ9Ik05MDAsNTk2IEw5MDAsNjExIEw4MTgsNjExIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZDRlZDgiIHN0cm9rZS13aWR0aD0iNCIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+CjxyZWN0IHg9IjM5MCIgeT0iNTU2IiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjExMCIgcng9IjE4IiBmaWxsPSIjZjBmZGY0IiBzdHJva2U9IiM4NmVmYWMiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI2MDAuMCIgeT0iNjA2LjAiIGZvbnQtc2l6ZT0iMjkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNTgwM2QiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNsZWFyIGFuc3dlcjwvdGV4dD4KPHRleHQgeD0iNjAwLjAiIHk9IjY0NC4wIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5jaGVja2VkIGFnYWluc3QgdGhlIGV2aWRlbmNlPC90ZXh0Pgo8L3N2Zz4K" width="1200" height="700" loading="lazy" alt="Flow diagram: a user question goes to the Snowflake Agent, which plans the work and calls Cortex Analyst for numbers from governed tables and Cortex Search for evidence from policy documents, then combines both into a clear answer checked against the evidence.">
+          <figcaption><b>How Analyst, Search and the Agent work together.</b> The Agent plans, Analyst brings the numbers, Search brings the evidence, and the final answer is checked against both.</figcaption>
+        </figure>
+
+        <h3>What makes an agent trustworthy?</h3>
+        <ul>
+          <li><strong>Clear instructions.</strong> Say what the agent may answer, what it must refuse, and how it should show evidence.</li>
+          <li><strong>Narrow tools.</strong> Give only the semantic views, search services and functions the use case truly needs.</li>
+          <li><strong>Known test questions.</strong> Keep a fixed set of questions with expected answers and run it after every change.</li>
+          <li><strong>Human review.</strong> In healthcare, the agent supports a person. It should not make a final claim decision alone.</li>
+        </ul>
+      </section>
+
+      <section id="claims-example">
+        <div class="section-head"><span class="num">07</span><h2 class="title">Healthcare claims example</h2></div>
+        <p>Here is one illustrative architecture based on the kind of claims platform I work on. It uses sample table names and no patient data. The pattern is what matters.</p>
+
+        <figure class="diagram">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDcyMCIgZm9udC1mYW1pbHk9IkludGVyLCB1aS1zYW5zLXN5c3RlbSwgc3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBTZWdvZSBVSSwgUm9ib3RvLCBIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIj48ZGVmcz48bWFya2VyIGlkPSJhcnIiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOC41IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjMWQ0ZWQ4Ii8+PC9tYXJrZXI+PC9kZWZzPgo8ZGVmcz48cGF0dGVybiBpZD0iZG90cyIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48Y2lyY2xlIGN4PSIyIiBjeT0iMiIgcj0iMiIgZmlsbD0iI2UyZThmMCIvPjwvcGF0dGVybj48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjcyMCIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjcyMCIgZmlsbD0idXJsKCNkb3RzKSIvPgo8dGV4dCB4PSI0MCIgeT0iNTgiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiM0NzU1NjkiIHRleHQtYW5jaG9yPSJzdGFydCI+RGF0YSBsYW5lPC90ZXh0Pgo8cmVjdCB4PSI0MCIgeT0iNzgiIHdpZHRoPSIyNTUiIGhlaWdodD0iMTUwIiByeD0iMTgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjE2Ny41IiB5PSIxMzMuMCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzExMTgyNyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U291cmNlIHN5c3RlbXM8L3RleHQ+Cjx0ZXh0IHg9IjE2Ny41IiB5PSIxNzEuMCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzQ3NTU2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+REIyIMK3IE9yYWNsZTwvdGV4dD4KPHRleHQgeD0iMTY3LjUiIHk9IjIwMS4wIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TUUwgU2VydmVyIMK3IGZpbGVzPC90ZXh0Pgo8cmVjdCB4PSIzNDUiIHk9Ijc4IiB3aWR0aD0iMjU1IiBoZWlnaHQ9IjE1MCIgcng9IjE4IiBmaWxsPSIjZWZmNmZmIiBzdHJva2U9IiM5M2M1ZmQiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI0NzIuNSIgeT0iMTMzLjAiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTQwYWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkluZ2VzdGlvbjwvdGV4dD4KPHRleHQgeD0iNDcyLjUiIHk9IjE3MS4wIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5LYWZrYSBDREMgY2hhbmdlczwvdGV4dD4KPHRleHQgeD0iNDcyLjUiIHk9IjIwMS4wIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BREYgZm9yIGZpbGVzPC90ZXh0Pgo8cmVjdCB4PSI2NTAiIHk9Ijc4IiB3aWR0aD0iMjU1IiBoZWlnaHQ9IjE1MCIgcng9IjE4IiBmaWxsPSIjZWZmNmZmIiBzdHJva2U9IiM5M2M1ZmQiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI3NzcuNSIgeT0iMTMzLjAiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZTQwYWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNub3dmbGFrZSBzdGFnaW5nPC90ZXh0Pgo8dGV4dCB4PSI3NzcuNSIgeT0iMTcxLjAiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM0NzU1NjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnZhbGlkYXRlIMK3IGRlZHVwZTwvdGV4dD4KPHRleHQgeD0iNzc3LjUiIHk9IjIwMS4wIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5xdWFsaXR5IGdhdGVzPC90ZXh0Pgo8cmVjdCB4PSI5MDUiIHk9Ijc4IiB3aWR0aD0iMjU1IiBoZWlnaHQ9IjE1MCIgcng9IjE4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjYmQ1ZTEiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIxMDMyLjUiIHk9IjEzMy4wIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTExODI3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Nb2RlbGxlZCBjbGFpbXM8L3RleHQ+Cjx0ZXh0IHg9IjEwMzIuNSIgeT0iMTcxLjAiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM0NzU1NjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmZhY3QgKyBkaW1lbnNpb248L3RleHQ+Cjx0ZXh0IHg9IjEwMzIuNSIgeT0iMjAxLjAiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM0NzU1NjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnRhYmxlcyB3aXRoIGhpc3Rvcnk8L3RleHQ+CjxsaW5lIHgxPSIzMDMiIHkxPSIxNTMiIHgyPSIzMzciIHkyPSIxNTMiIHN0cm9rZT0iIzFkNGVkOCIgc3Ryb2tlLXdpZHRoPSI0IiBtYXJrZXItZW5kPSJ1cmwoI2FycikiLz4KPGxpbmUgeDE9IjYwOCIgeTE9IjE1MyIgeDI9IjY0MiIgeTI9IjE1MyIgc3Ryb2tlPSIjMWQ0ZWQ4IiBzdHJva2Utd2lkdGg9IjQiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPgo8bGluZSB4MT0iODYzIiB5MT0iMTUzIiB4Mj0iODk3IiB5Mj0iMTUzIiBzdHJva2U9IiMxZDRlZDgiIHN0cm9rZS13aWR0aD0iNCIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+CjxsaW5lIHgxPSIxMDMyIiB5MT0iMjM2IiB4Mj0iMTAzMiIgeTI9IjI5MiIgc3Ryb2tlPSIjMWQ0ZWQ4IiBzdHJva2Utd2lkdGg9IjQiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPgo8cmVjdCB4PSI5MDUiIHk9IjMwMCIgd2lkdGg9IjI1NSIgaGVpZ2h0PSIxMzAiIHJ4PSIxOCIgZmlsbD0iI2VmZjZmZiIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTAzMi41IiB5PSIzNDUuMCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlNDBhZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2VtYW50aWMgdmlldzwvdGV4dD4KPHRleHQgeD0iMTAzMi41IiB5PSIzODMuMCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzQ3NTU2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YnVzaW5lc3MgbWVhbmluZzwvdGV4dD4KPHRleHQgeD0iMTAzMi41IiB5PSI0MTMuMCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzQ3NTU2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Zm9yIEFuYWx5c3Q8L3RleHQ+Cjx0ZXh0IHg9IjQwIiB5PSIzMzgiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiM0NzU1NjkiIHRleHQtYW5jaG9yPSJzdGFydCI+QUkgbGFuZTwvdGV4dD4KPHJlY3QgeD0iNDAiIHk9IjM2MCIgd2lkdGg9IjI1NSIgaGVpZ2h0PSIxNTAiIHJ4PSIxOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTY3LjUiIHk9IjQxNS4wIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTExODI3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Qb2xpY3kgZG9jdW1lbnRzPC90ZXh0Pgo8dGV4dCB4PSIxNjcuNSIgeT0iNDUzLjAiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM0NzU1NjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnJ1bGVzIMK3IG1hbnVhbHM8L3RleHQ+Cjx0ZXh0IHg9IjE2Ny41IiB5PSI0ODMuMCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzQ3NTU2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZGVuaWFsIHBsYXlib29rczwvdGV4dD4KPHJlY3QgeD0iMzQ1IiB5PSIzNjAiIHdpZHRoPSIyNTUiIGhlaWdodD0iMTUwIiByeD0iMTgiIGZpbGw9IiNmZmZiZWIiIHN0cm9rZT0iI2ZjZDM0ZCIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjQ3Mi41IiB5PSI0MTUuMCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2I0NTMwOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UG9saWN5IGNodW5rczwvdGV4dD4KPHRleHQgeD0iNDcyLjUiIHk9IjQ1My4wIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5mb2N1c2VkIHBhc3NhZ2VzPC90ZXh0Pgo8dGV4dCB4PSI0NzIuNSIgeT0iNDgzLjAiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM0NzU1NjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPndpdGggc291cmNlICsgdmVyc2lvbjwvdGV4dD4KPHJlY3QgeD0iNjUwIiB5PSIzNjAiIHdpZHRoPSIyNTUiIGhlaWdodD0iMTUwIiByeD0iMTgiIGZpbGw9IiNlZmY2ZmYiIHN0cm9rZT0iIzkzYzVmZCIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9Ijc3Ny41IiB5PSI0MTUuMCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFlNDBhZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q29ydGV4IFNlYXJjaDwvdGV4dD4KPHRleHQgeD0iNzc3LjUiIHk9IjQ1My4wIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5ldmlkZW5jZSB0aGU8L3RleHQ+Cjx0ZXh0IHg9Ijc3Ny41IiB5PSI0ODMuMCIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzQ3NTU2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YWdlbnQgY2FuIGNpdGU8L3RleHQ+CjxsaW5lIHgxPSIzMDMiIHkxPSI0MzUiIHgyPSIzMzciIHkyPSI0MzUiIHN0cm9rZT0iIzFkNGVkOCIgc3Ryb2tlLXdpZHRoPSI0IiBtYXJrZXItZW5kPSJ1cmwoI2FycikiLz4KPGxpbmUgeDE9IjYwOCIgeTE9IjQzNSIgeDI9IjY0MiIgeTI9IjQzNSIgc3Ryb2tlPSIjMWQ0ZWQ4IiBzdHJva2Utd2lkdGg9IjQiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPgo8cmVjdCB4PSI5MDUiIHk9IjUyMCIgd2lkdGg9IjI1NSIgaGVpZ2h0PSIxNTAiIHJ4PSIxOCIgZmlsbD0iI2YwZmRmNCIgc3Ryb2tlPSIjODZlZmFjIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTAzMi41IiB5PSI1NzUuMCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE1ODAzZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q2xhaW1zIGFnZW50PC90ZXh0Pgo8dGV4dCB4PSIxMDMyLjUiIHk9IjYxMy4wIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5hbnN3ZXIgd2l0aCBudW1iZXJzPC90ZXh0Pgo8dGV4dCB4PSIxMDMyLjUiIHk9IjY0My4wIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5hbmQgcG9saWN5IHByb29mPC90ZXh0Pgo8cGF0aCBkPSJNNzc4LDUxOCBMNzc4LDU5NSBMODk3LDU5NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQ0ZWQ4IiBzdHJva2Utd2lkdGg9IjQiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPgo8bGluZSB4MT0iMTAzMiIgeTE9IjQzOCIgeDI9IjEwMzIiIHkyPSI1MTIiIHN0cm9rZT0iIzFkNGVkOCIgc3Ryb2tlLXdpZHRoPSI0IiBtYXJrZXItZW5kPSJ1cmwoI2FycikiLz4KPHRleHQgeD0iMTA2MiIgeT0iNDgyIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNDc1NTY5IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPkFuYWx5c3Q8L3RleHQ+CjxyZWN0IHg9IjQwIiB5PSI1NjAiIHdpZHRoPSI1NjAiIGhlaWdodD0iMTEwIiByeD0iMTgiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iI2NiZDVlMSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjMyMCIgeT0iNjA4IiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTExODI3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5IdW1hbiByZXZpZXdzIGV2ZXJ5IGFuc3dlcjwvdGV4dD4KPHRleHQgeD0iMzIwIiB5PSI2NDIiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM0NzU1NjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnRoZSBhZ2VudCBzdXBwb3J0cyB0aGUgYW5hbHlzdCwgaXQgZG9lcyBub3QgZGVjaWRlIGFsb25lPC90ZXh0Pgo8L3N2Zz4K" width="1200" height="720" loading="lazy" alt="Healthcare claims pipeline diagram: source systems feed Kafka CDC and Azure Data Factory ingestion into Snowflake staging and modelled claims tables, which feed a semantic view for Cortex Analyst, while policy documents are chunked for Cortex Search, and both feed the claims agent that answers with numbers and policy proof for human review.">
+          <figcaption><b>Healthcare claims pipeline.</b> The data lane builds trusted claims tables, the AI lane prepares policy evidence, and the claims agent combines both for a human to review.</figcaption>
+        </figure>
+
+        <div class="question">
+          <span class="label">The question</span>
+          <p>Why did denied cardiology claims rise in Texas, and which policy rule explains the top denial reason?</p>
+        </div>
+
+        <ol class="steps">
+          <li><b>The agent plans the work.</b> It sees two parts. First find the denial trend in tables. Then find the policy rule in documents.</li>
+          <li><b>Cortex Analyst queries the semantic view.</b> It groups denied claims by denial reason for cardiology in Texas and returns the top reasons with counts.</li>
+          <li><b>Cortex Search finds policy evidence.</b> It searches published policy chunks for the top denial reason and returns the matching passages with policy name and version.</li>
+          <li><b>AI_COMPLETE writes a clear summary.</b> The prompt asks for a short explanation using only the returned numbers and passages, with no new facts added.</li>
+          <li><b>A human reviews the answer.</b> The analyst sees the numbers, the policy source and the summary together, then decides the next action.</li>
+        </ol>
+
+        <div class="callout">
+          <span class="label">Why this design works</span>
+          <p>Numbers come from governed tables. Policy proof comes from documents. Words come from the model. Each part does the job it is best at, and every claim in the answer can be traced back to evidence.</p>
+        </div>
+      </section>
+
+      <section id="governance">
+        <div class="section-head"><span class="num">08</span><h2 class="title">Governance and RBAC</h2></div>
+        <p>AI does not remove the need for access control. It makes access control more important. Cortex features work with Snowflake role based access control, so generated SQL and tool calls should respect the privileges of the calling role.</p>
+        <ul>
+          <li>Grant Cortex access to named roles, not to everyone by habit.</li>
+          <li>Use the narrower Analyst role when a team needs Cortex Analyst only.</li>
+          <li>Grant usage on each search service and agent object that a role truly needs.</li>
+          <li>Keep masking policies and row access policies on sensitive tables.</li>
+          <li>Review query history, agent feedback and failed answers on a regular cadence.</li>
+        </ul>
+
+        <div class="code">
+          <div class="code-head"><span>SQL. A careful grant pattern</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre><code>CREATE ROLE IF NOT EXISTS claims_ai_reader;
+
+GRANT DATABASE ROLE SNOWFLAKE.CORTEX_USER
+    TO ROLE claims_ai_reader;
+
+GRANT USAGE ON DATABASE claims_db
+    TO ROLE claims_ai_reader;
+
+GRANT USAGE ON SCHEMA claims_db.ai
+    TO ROLE claims_ai_reader;
+
+GRANT SELECT ON SEMANTIC VIEW claims_db.ai.claims_semantic_view
+    TO ROLE claims_ai_reader;
+
+GRANT USAGE ON CORTEX SEARCH SERVICE claims_db.ai.policy_search
+    TO ROLE claims_ai_reader;</code></pre>
+        </div>
+
+        <p class="small">When a role needs Cortex Analyst only, Snowflake also provides the narrower SNOWFLAKE.CORTEX_ANALYST_USER database role. Always confirm current grants and model access in the Snowflake documentation for your account.</p>
+      </section>
+
+      <section id="lessons">
+        <div class="section-head"><span class="num">09</span><h2 class="title">Lessons from real project work</h2></div>
+        <p>I have worked on Snowflake Cortex AI pipelines alongside production claims data platforms. These are the lessons I carry into every AI design review.</p>
+        <div class="lesson-grid">
+          <div class="lesson">
+            <span class="n">Lesson 1</span>
+            <h3>Data quality comes first</h3>
+            <p>A model cannot repair duplicate claims, late records or unclear codes. Clean, conformed and reconciled tables make every AI answer stronger.</p>
+          </div>
+          <div class="lesson">
+            <span class="n">Lesson 2</span>
+            <h3>Meaning must be written down</h3>
+            <p>Semantic views work when business definitions are clear. Denied, paid, billed and adjusted must mean one thing across every team.</p>
+          </div>
+          <div class="lesson">
+            <span class="n">Lesson 3</span>
+            <h3>Prompts are contracts</h3>
+            <p>Ask for one job, one output shape and evidence only. Test prompts on known records before they touch a full pipeline.</p>
+          </div>
+          <div class="lesson">
+            <span class="n">Lesson 4</span>
+            <h3>Documents need care too</h3>
+            <p>Chunk size, source names, versions and publish status decide search quality. Old policy text can create confident wrong answers.</p>
+          </div>
+          <div class="lesson">
+            <span class="n">Lesson 5</span>
+            <h3>Measure cost early</h3>
+            <p>Filter before the model call, cache stable results where it makes sense, and watch usage by role, warehouse and use case.</p>
+          </div>
+          <div class="lesson">
+            <span class="n">Lesson 6</span>
+            <h3>Keep a human in control</h3>
+            <p>Show evidence with every answer. In healthcare work, speed helps only when a person can verify and decide with confidence.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="final-thought">
+        <div class="section-head"><span class="num">10</span><h2 class="title">Final thought</h2></div>
+        <p>Snowflake Cortex AI is not magic, and that is good news. It is a set of clear building blocks that reward clear data engineering. Model your tables well. Define business meaning once. Keep documents clean and current. Grant access with care. Then functions, Analyst, Search and Agents can turn governed data into answers people trust.</p>
+        <p>That is the future I enjoy building. Strong pipelines below, useful AI above, and evidence beside every answer.</p>
+
+        <div class="sources">
+          <h3>Sources and further reading</h3>
+          <ul>
+            <li><a href="https://docs.Snowflake.com/user-guide/snowflake-cortex/cortex-agents">Snowflake documentation. Cortex Agents</a></li>
+            <li><a href="https://docs.Snowflake.com/user-guide/snowflake-cortex/cortex-analyst">Snowflake documentation. Cortex Analyst</a></li>
+            <li><a href="https://docs.Snowflake.com/guides-overview-ai-features">Snowflake documentation. AI and ML features</a></li>
+          </ul>
+        </div>
+      </section>
+
+
+      <div class="author-footer">
+        <div class="monogram">TSK</div>
+        <div>
+          <h3>Tulasi Srinivas Kollipara</h3>
+          <p>Data Engineer &amp; Backend Engineer building production data platforms for US healthcare claims with Snowflake, Kafka CDC, Azure Data Factory, Java and Python.</p>
+          <p><a href="https://srinivastulasi.github.io/"><strong>Visit my portfolio at srinivastulasi.github.io</strong></a></p>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Tulasi Srinivas Kollipara. Data Engineer &amp; Backend Engineer.</span>
+    <a href="https://srinivastulasi.github.io/">Back to portfolio</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var bar = document.getElementById("progressBar");
+  function updateProgress() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    bar.style.width = pct + "%";
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  function copyText(text, button) {
+    var original = button.textContent;
+    function done() {
+      button.textContent = "Copied";
+      setTimeout(function () { button.textContent = original; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallback();
+      });
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(area);
+      done();
+    }
+  }
+
+  var codeBlocks = document.querySelectorAll(".code");
+  codeBlocks.forEach(function (block) {
+    var button = block.querySelector(".copy-btn");
+    var code = block.querySelector("code");
+    if (!button || !code) return;
+    button.addEventListener("click", function () {
+      copyText(code.textContent.trim(), button);
+    });
+  });
+
+
+  var tocLinks = document.querySelectorAll(".toc a");
+  var sections = [];
+  tocLinks.forEach(function (link) {
+    var id = link.getAttribute("href").slice(1);
+    var el = document.getElementById(id);
+    if (el) sections.push({ link: link, el: el });
+  });
+  function updateToc() {
+    var current = null;
+    sections.forEach(function (item) {
+      if (item.el.getBoundingClientRect().top <= 140) current = item;
+    });
+    tocLinks.forEach(function (link) { link.classList.remove("active"); });
+    if (current) current.link.classList.add("active");
+  }
+  window.addEventListener("scroll", updateToc, { passive: true });
+  updateToc();
+})();
+</script>
+</body>
+</html>

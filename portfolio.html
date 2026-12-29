@@ -40,13 +40,13 @@
   .profile-card{border:1px solid var(--line);border-radius:16px;padding:26px 24px;background:#fff}
   .avatar{width:76px;height:76px;border-radius:14px;background:var(--blue-soft);border:1px solid var(--blue-line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
   .avatar b{font-size:26px;color:var(--blue);letter-spacing:.5px;line-height:1}
-  .cube-stage{--s:58px;--h:29px;display:grid;grid-template-columns:1fr 1fr;gap:26px 8px;padding:26px 14px 30px;margin-bottom:20px;border:1px solid var(--blue-line);border-radius:12px;overflow:hidden;perspective:720px;background-image:radial-gradient(circle,#c9dbf8 1px,transparent 1.3px),linear-gradient(150deg,var(--blue-soft),#fff 72%);background-size:18px 18px,cover}
+  .cube-stage{--s:54px;--h:27px;display:grid;grid-template-columns:1fr 1fr;gap:24px 8px;padding:24px 12px 28px;margin-bottom:20px;border:1px solid var(--blue-line);border-radius:12px;overflow:hidden;perspective:720px;background-image:radial-gradient(circle,#c9dbf8 1px,transparent 1.3px),linear-gradient(150deg,var(--blue-soft),#fff 72%);background-size:18px 18px,cover}
   .cube-wrap{width:var(--s);height:var(--s);justify-self:center;position:relative;animation:cubeFloat 3.8s ease-in-out infinite alternate}
-  .cube-wrap:nth-child(2){animation-delay:-.9s}.cube-wrap:nth-child(3){animation-delay:-1.8s}.cube-wrap:nth-child(4){animation-delay:-2.7s}
+  .cube-wrap:nth-child(2){animation-delay:-.9s}.cube-wrap:nth-child(3){animation-delay:-1.8s}.cube-wrap:nth-child(4){animation-delay:-2.7s}.cube-wrap:nth-child(5){animation-delay:-3.6s}.cube-wrap:nth-child(6){animation-delay:-.45s}.cube-wrap:nth-child(7){animation-delay:-1.35s}.cube-wrap:nth-child(8){animation-delay:-2.25s}
   .cube-wrap::after{content:"";position:absolute;left:9px;right:9px;bottom:-17px;height:10px;border-radius:50%;background:rgba(21,24,30,.15);filter:blur(5px);animation:cubeShadow 3.8s ease-in-out infinite alternate}
-  .cube-wrap:nth-child(2)::after{animation-delay:-.9s}.cube-wrap:nth-child(3)::after{animation-delay:-1.8s}.cube-wrap:nth-child(4)::after{animation-delay:-2.7s}
+  .cube-wrap:nth-child(2)::after{animation-delay:-.9s}.cube-wrap:nth-child(3)::after{animation-delay:-1.8s}.cube-wrap:nth-child(4)::after{animation-delay:-2.7s}.cube-wrap:nth-child(5)::after{animation-delay:-3.6s}.cube-wrap:nth-child(6)::after{animation-delay:-.45s}.cube-wrap:nth-child(7)::after{animation-delay:-1.35s}.cube-wrap:nth-child(8)::after{animation-delay:-2.25s}
   .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateX(-16deg) rotateY(-24deg);animation:cubeTurn 5.2s ease-in-out infinite alternate}
-  .cube-wrap:nth-child(2) .cube{animation-delay:-1.3s}.cube-wrap:nth-child(3) .cube{animation-delay:-2.6s}.cube-wrap:nth-child(4) .cube{animation-delay:-3.9s}
+  .cube-wrap:nth-child(2) .cube{animation-delay:-1.3s}.cube-wrap:nth-child(3) .cube{animation-delay:-2.6s}.cube-wrap:nth-child(4) .cube{animation-delay:-3.9s}.cube-wrap:nth-child(5) .cube{animation-delay:-.65s}.cube-wrap:nth-child(6) .cube{animation-delay:-1.95s}.cube-wrap:nth-child(7) .cube{animation-delay:-3.25s}.cube-wrap:nth-child(8) .cube{animation-delay:-4.55s}
   .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.15;color:var(--c);background:var(--front);border:1.5px solid var(--edge);border-radius:7px;backface-visibility:hidden}
   .face.front{transform:rotateY(0deg) translateZ(var(--h))}
   .face.back{transform:rotateY(180deg) translateZ(var(--h))}
@@ -59,11 +59,17 @@
   .c-kafka{--c:#23272f;--front:rgba(244,245,247,.98);--side:rgba(199,205,214,.95);--top:#fff;--edge:#9aa3b2}
   .c-java{--c:#b34a12;--front:rgba(255,241,230,.98);--side:rgba(248,201,166,.95);--top:#fff8f2;--edge:#e89a63}
   .c-python{--c:#1d5c8f;--front:rgba(255,248,214,.98);--side:rgba(173,211,238,.95);--top:#fffdf0;--edge:#d9b93a}
+  .c-adf{--c:#0b5cad;--front:rgba(231,242,255,.98);--side:rgba(165,205,245,.95);--top:#fff;--edge:#6aa9e0}
+  .c-airflow{--c:#017a6b;--front:rgba(230,248,244,.98);--side:rgba(155,221,208,.95);--top:#fff;--edge:#4fbfa9}
+  .c-airflow .face{font-size:10px}
+  .c-spark{--c:#c2410c;--front:rgba(255,240,230,.98);--side:rgba(250,199,160,.95);--top:#fff8f2;--edge:#ee8a4c}
+  .c-cortex{--c:#5b3bb5;--front:rgba(240,236,255,.98);--side:rgba(199,184,245,.95);--top:#fff;--edge:#9a83e0}
+  .c-cortex .face{font-size:10px}
   @keyframes cubeFloat{from{transform:translateY(-6px)}to{transform:translateY(7px)}}
   @keyframes cubeTurn{from{transform:rotateX(-18deg) rotateY(-27deg)}to{transform:rotateX(-11deg) rotateY(27deg)}}
   @keyframes cubeShadow{from{transform:scaleX(.82);opacity:.55}to{transform:scaleX(1.08);opacity:1}}
   @media (prefers-reduced-motion:reduce){.cube,.cube-wrap,.cube-wrap::after{animation:none!important}}
-  @media(max-width:760px){.cube-stage{--s:56px;--h:28px;padding:24px 18px 30px;gap:24px 6px}}
+  @media(max-width:760px){.cube-stage{--s:54px;--h:27px;padding:24px 18px 28px;gap:24px 6px}}
   .profile-card h2{font-size:17px;margin:0 0 2px;letter-spacing:-.2px}
   .profile-card .pc-role{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}
   .pc-list{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line-soft);display:grid;gap:10px;font-size:14px;color:var(--body)}
@@ -193,6 +199,10 @@
         <div class="cube-wrap c-kafka"><div class="cube"><span class="face front">Kafka</span><span class="face back">Kafka</span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></div></div>
         <div class="cube-wrap c-java"><div class="cube"><span class="face front">Java</span><span class="face back">Java</span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></div></div>
         <div class="cube-wrap c-python"><div class="cube"><span class="face front">Python</span><span class="face back">Python</span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></div></div>
+        <div class="cube-wrap c-adf"><div class="cube"><span class="face front">ADF</span><span class="face back">ADF</span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></div></div>
+        <div class="cube-wrap c-airflow"><div class="cube"><span class="face front">Airflow</span><span class="face back">Airflow</span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></div></div>
+        <div class="cube-wrap c-spark"><div class="cube"><span class="face front">Spark</span><span class="face back">Spark</span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></div></div>
+        <div class="cube-wrap c-cortex"><div class="cube"><span class="face front">Cortex AI</span><span class="face back">Cortex AI</span><span class="face right"></span><span class="face left"></span><span class="face top"></span><span class="face bottom"></span></div></div>
       </div>
       <h2>Tulasi Srinivas Kollipara</h2>
       <p class="pc-role">Data Engineer &amp; Backend Engineer</p>
@@ -243,47 +253,47 @@
 
   <section id="skills">
     <div class="sec-head"><span class="no">02</span><h2 class="sec">Skills</h2></div>
-    <p class="sub">My core stack, highlighted: <strong>Snowflake, Databricks, Kafka, Spark, PySpark, Azure Data Factory, Azure Functions, Java, Python and Spring Boot</strong>, plus <strong>Docker, Kubernetes, Jenkins, Linux</strong> and <strong>AI skills</strong> including <strong>AIDLC, Cortex AI, chatbots and n8n</strong>, with <strong>HTML, CSS and Angular</strong> for the frontend.</p>
+    <p class="sub">My core stack, highlighted: <strong>Snowflake, Databricks, Kafka, Spark, PySpark, Azure Data Factory, Azure Functions, Java, Python and Spring Boot</strong>, plus <strong>dbt, Delta Lake, Apache Iceberg, Unity Catalog</strong>, cloud and DevOps with <strong>Terraform, AWS, GCP, Docker, Kubernetes, GitHub Actions and ArgoCD</strong>, and <strong>AI skills</strong> including <strong>Snowflake Cortex Analyst, Cortex Search, Cortex Agents, LangGraph, CrewAI, AutoGen, MCP and RAG</strong>, with <strong>React, Angular and TypeScript</strong> for the frontend.</p>
     <div class="skill-grid">
       <div class="skill-box">
         <div class="skill-top"><h3>Languages</h3><span class="level prod">Production</span></div>
         <p>My two primary languages: <strong>Java for backend services</strong> and <strong>Python for data engineering</strong>, with <strong>SQL</strong> across every layer of the stack.</p>
-        <div class="tags"><span class="tag hero-tag">Java</span><span class="tag hero-tag">Python</span><span class="tag key">SQL</span><span class="tag key">Shell Scripting</span></div>
+        <div class="tags"><span class="tag hero-tag">Java</span><span class="tag hero-tag">Python</span><span class="tag key">SQL</span><span class="tag key">Shell Scripting</span><span class="tag key">TypeScript</span></div>
       </div>
       <div class="skill-box">
         <div class="skill-top"><h3>Data engineering</h3><span class="level prod">Production</span></div>
         <p><strong>Real-time, batch and lakehouse pipelines</strong> with transformation, deduplication, <strong>SCD merge logic</strong> and data-quality validation, streamed with <strong>Kafka CDC</strong>, processed with <strong>Spark</strong>, and modelled in <strong>Snowflake</strong> and <strong>Delta Lake</strong>.</p>
-        <div class="tags"><span class="tag key">Snowflake</span><span class="tag key">Databricks</span><span class="tag key">Delta Lake</span><span class="tag key">Apache Kafka</span><span class="tag key">Kafka CDC</span><span class="tag key">Apache Spark</span><span class="tag key">PySpark</span><span class="tag key">Azure Data Factory (ADF)</span><span class="tag key">Azure Functions</span><span class="tag key">Microsoft Azure</span><span class="tag key">Apache Airflow</span><span class="tag key">Debezium</span><span class="tag key">Avro</span><span class="tag key">Snowpipe</span><span class="tag key">Streams &amp; Tasks</span><span class="tag key">JavaScript Stored Procedures</span><span class="tag key">RBAC</span><span class="tag key">Data Modelling</span><span class="tag key">SCD Type 1 &amp; 2</span><span class="tag key">ETL / ELT</span><span class="tag key">Data Quality</span><span class="tag">ADF Data Flows</span><span class="tag">Dimensional modelling</span></div>
+        <div class="tags"><span class="tag key">Snowflake</span><span class="tag key">Databricks</span><span class="tag key">Delta Lake</span><span class="tag key">Apache Kafka</span><span class="tag key">Kafka CDC</span><span class="tag key">Apache Spark</span><span class="tag key">PySpark</span><span class="tag key">Azure Data Factory (ADF)</span><span class="tag key">Azure Functions</span><span class="tag key">Microsoft Azure</span><span class="tag key">Apache Airflow</span><span class="tag key">Debezium</span><span class="tag key">Avro</span><span class="tag key">Snowpipe</span><span class="tag key">Streams &amp; Tasks</span><span class="tag key">JavaScript Stored Procedures</span><span class="tag key">RBAC</span><span class="tag key">Data Modelling</span><span class="tag key">SCD Type 1 &amp; 2</span><span class="tag key">ETL / ELT</span><span class="tag key">Data Quality</span><span class="tag key">dbt</span><span class="tag key">Apache Iceberg</span><span class="tag key">Unity Catalog</span><span class="tag">ADF Data Flows</span><span class="tag">Dimensional modelling</span></div>
       </div>
       <div class="skill-box">
         <div class="skill-top"><h3>Backend engineering</h3><span class="level prod">Production</span></div>
-        <p><strong>Java and Spring Boot services</strong> with clean <strong>REST APIs</strong>: the backend foundation my data platform work is built on.</p>
-        <div class="tags"><span class="tag key">Java</span><span class="tag key">Spring Boot</span><span class="tag key">REST APIs</span><span class="tag key">JDBC</span><span class="tag key">Microservices</span><span class="tag">SQL databases</span></div>
+        <p><strong>Java and Spring Boot services</strong> and <strong>Python FastAPI</strong> services with clean <strong>REST APIs</strong>: the backend foundation my data platform work is built on.</p>
+        <div class="tags"><span class="tag key">Java</span><span class="tag key">Spring Boot</span><span class="tag key">REST APIs</span><span class="tag key">JDBC</span><span class="tag key">Microservices</span><span class="tag key">FastAPI</span><span class="tag">SQL databases</span></div>
       </div>
       <div class="skill-box">
         <div class="skill-top"><h3>Frontend</h3><span class="level prod">Production</span></div>
-        <p>Building clean, responsive web applications with <strong>HTML, CSS and Angular</strong> for full-stack work alongside Java backends.</p>
-        <div class="tags"><span class="tag key">HTML</span><span class="tag key">CSS</span><span class="tag key">Angular</span></div>
+        <p>Building clean, responsive web applications with <strong>React, Angular, TypeScript, HTML and CSS</strong> for full-stack work alongside Java and Python backends.</p>
+        <div class="tags"><span class="tag key">React</span><span class="tag key">Angular</span><span class="tag key">TypeScript</span><span class="tag key">HTML</span><span class="tag key">CSS</span></div>
       </div>
       <div class="skill-box">
         <div class="skill-top"><h3>AI, AIDLC, chatbots &amp; automation</h3><span class="level prod">Production</span></div>
-        <p><strong>AIDLC, the AI-Driven Development Life Cycle</strong>, with AI-assisted design, build, testing and deployment, plus <strong>AI agents and chatbots</strong> over warehouse data, <strong>Cortex AI</strong> pipelines inside Snowflake, and workflow automation with <strong>n8n</strong>.</p>
-        <div class="tags"><span class="tag key">AIDLC (AI-Driven Development Life Cycle)</span><span class="tag key">Snowflake Cortex AI</span><span class="tag key">AI agents</span><span class="tag key">Chatbots</span><span class="tag key">n8n</span><span class="tag key">LangChain</span><span class="tag key">Azure OpenAI</span></div>
+        <p><strong>AIDLC, the AI-Driven Development Life Cycle</strong>, with AI-assisted design, build, testing and deployment, plus <strong>AI agents and chatbots</strong> over warehouse data with <strong>LangGraph, CrewAI, AutoGen and MCP</strong>, <strong>RAG</strong> over <strong>Pinecone and Weaviate</strong> vector databases, <strong>Snowflake Cortex Analyst, Cortex Search and Cortex Agents</strong> inside Snowflake, and workflow automation with <strong>n8n</strong>.</p>
+        <div class="tags"><span class="tag key">AIDLC (AI-Driven Development Life Cycle)</span><span class="tag key">Snowflake Cortex AI</span><span class="tag key">AI agents</span><span class="tag key">Chatbots</span><span class="tag key">n8n</span><span class="tag key">Snowflake Cortex Analyst</span><span class="tag key">Snowflake Cortex Search</span><span class="tag key">Snowflake Cortex Agents</span><span class="tag key">LangChain</span><span class="tag key">LangGraph</span><span class="tag key">CrewAI</span><span class="tag key">AutoGen</span><span class="tag key">MCP</span><span class="tag key">RAG</span><span class="tag key">Vector Databases</span><span class="tag key">Pinecone</span><span class="tag key">Weaviate</span><span class="tag key">Azure OpenAI</span></div>
       </div>
       <div class="skill-box">
         <div class="skill-top"><h3>DevOps &amp; delivery</h3><span class="level prod">Production</span></div>
-        <p>Shipping pipeline code safely, <strong>containers, CI/CD and Linux</strong> servers in the release path, with monitoring and alerting on pipeline health.</p>
-        <div class="tags"><span class="tag key">Docker</span><span class="tag key">Kubernetes</span><span class="tag key">Jenkins</span><span class="tag key">Linux</span><span class="tag key">CI/CD</span><span class="tag key">Grafana</span><span class="tag key">Shell Scripting</span></div>
+        <p>Shipping pipeline code safely, <strong>containers, CI/CD, GitOps and Linux</strong> servers in the release path, with <strong>Prometheus and Grafana</strong> monitoring and alerting on pipeline health.</p>
+        <div class="tags"><span class="tag key">Docker</span><span class="tag key">Kubernetes</span><span class="tag key">Jenkins</span><span class="tag key">Linux</span><span class="tag key">CI/CD</span><span class="tag key">GitHub Actions</span><span class="tag key">ArgoCD</span><span class="tag key">Helm</span><span class="tag key">Prometheus</span><span class="tag key">Grafana</span><span class="tag key">Shell Scripting</span></div>
       </div>
       <div class="skill-box">
         <div class="skill-top"><h3>Databases</h3><span class="level prod">Production</span></div>
         <p>Enterprise source systems I extract from and write to every day, relational and NoSQL alike.</p>
-        <div class="tags"><span class="tag key">Snowflake</span><span class="tag key">MySQL</span><span class="tag key">PostgreSQL</span><span class="tag key">Oracle</span><span class="tag key">DB2</span><span class="tag key">SQL Server</span><span class="tag key">MongoDB</span></div>
+        <div class="tags"><span class="tag key">Snowflake</span><span class="tag key">MySQL</span><span class="tag key">PostgreSQL</span><span class="tag key">Oracle</span><span class="tag key">DB2</span><span class="tag key">SQL Server</span><span class="tag key">MongoDB</span><span class="tag key">Redis</span><span class="tag key">Elasticsearch</span></div>
       </div>
       <div class="skill-box">
-        <div class="skill-top"><h3>Azure, tools &amp; collaboration</h3><span class="level prod">Production</span></div>
-        <p>Cloud services on <strong>Microsoft Azure</strong>: event-driven compute, storage and orchestration, and the tools I use to plan, track and deliver work with the team.</p>
-        <div class="tags"><span class="tag key">Microsoft Azure</span><span class="tag key">Azure Data Factory (ADF)</span><span class="tag key">Azure Functions</span><span class="tag key">Azure Blob Storage</span><span class="tag key">Azure Event Grid</span><span class="tag key">Agile</span><span class="tag key">Jira</span></div>
+        <div class="skill-top"><h3>Cloud, tools &amp; collaboration</h3><span class="level prod">Production</span></div>
+        <p>Cloud services across <strong>Microsoft Azure, AWS and Google Cloud</strong>: event-driven compute, storage, warehousing and orchestration, infrastructure as code with <strong>Terraform</strong>, and the tools I use to plan, track and deliver work with the team.</p>
+        <div class="tags"><span class="tag key">Microsoft Azure</span><span class="tag key">Azure Data Factory (ADF)</span><span class="tag key">Azure Functions</span><span class="tag key">Azure Blob Storage</span><span class="tag key">Azure Event Grid</span><span class="tag key">Terraform</span><span class="tag key">AWS S3</span><span class="tag key">AWS Lambda</span><span class="tag key">GCP BigQuery</span><span class="tag key">Agile</span><span class="tag key">Jira</span></div>
       </div>
     </div>
   </section>
